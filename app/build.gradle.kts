@@ -54,6 +54,25 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+
+        // The build the performance harness measures.
+        //
+        // It is the release build in every way that affects the numbers — same R8, same resource
+        // shrinking, same proguard rules — with two deliberate differences: it is signed with the
+        // local debug key so it installs on a test device without secret material, and it is
+        // `profileable` so the benchmark library and `simpleperf` can read its profile data.
+        //
+        // `profileable` is a manifest attribute that lets a *debugger-like* tool attach without
+        // making the app debuggable. It is set here and **not** on `release`: the shipped APK must
+        // not advertise itself as profileable. `isDebuggable = false` is explicit because a
+        // debuggable app makes `androidx.benchmark` refuse to measure at all.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            isProfileable = true
+            matchingFallbacks += listOf("release")
+        }
     }
 
     buildFeatures {

@@ -45,3 +45,8 @@ include(":format:format-pdf")
 include(":format:format-epub")
 include(":format:format-text")
 include(":format:format-archive")
+
+// Performance harness. Neither module ships in the app: `:macrobenchmark` measures it and
+// `:baselineprofile` generates the profile that is packaged into it.
+include(":macrobenchmark")
+include(":baselineprofile")

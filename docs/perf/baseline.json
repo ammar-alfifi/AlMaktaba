@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T14:00:00Z",
+  "authoritative": false,
+  "note": "These numbers were produced on an Android emulator (sdk_gphone64_x86_64, API 35, software GPU). The performance plan requires a physical device with Release + R8; emulator numbers are a smoke test only and must not be used as a baseline for the later stages. The reader journey did not complete: UiAutomator's fling waits 5 s for the UI to idle, and the emulator's page-turn animation never settled inside that window, so the first iteration never finished. See docs/perf/REPORT.md.",
+  "device": {
+    "serial": "emulator-5556",
+    "model": "sdk_gphone64_x86_64",
+    "device": "emu64xa",
+    "manufacturer": "Google",
+    "sdk": "35",
+    "release": "15",
+    "abi": "x86_64",
+    "is_emulator": true,
+    "gpu": "swiftshader_indirect (software)"
+  },
+  "build": {
+    "variant": "benchmark (initWith release: R8 + resource shrinking, profileable, debug-signed)",
+    "compilationMode": "None (no baseline profile yet; Stage 1 switches to Partial/Require)",
+    "iterations": 10,
+    "warmup": 1,
+    "appVersionName": "1.0.1",
+    "appVersionCode": 2
+  },
+  "fixtures": {
+    "libraryBooks": 1208,
+    "scrollFolder": "bench (1200 books: 300 EPUB, 300 TXT Windows-1256, 300 PDF, 300 CBZ)",
+    "readerFolder": "reader (100-page 1600x2400 CBZ, large-page PDF, long-chapter EPUB)",
+    "missingCovers": 5,
+    "cbr": "skipped: no RAR writer is installed on the fixture host"
+  },
+  "journeys": {
+    "coldStartup": {
+      "status": "measured",
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "startup": {
+        "timeToInitialDisplayMs": {
+          "p50": 836.06,
+          "p90": null,
+          "p99": null,
+          "min": 684.63,
+          "max": 1032.22,
+          "count": 10
+        },
+        "timeToFullDisplayMs": {
+          "p50": 2036.2,
+          "p90": null,
+          "p99": null,
+          "min": 1869.49,
+          "max": 2409.93,
+          "count": 10
+        }
+      }
+    },
+    "libraryScroll": {
+      "status": "measured",
+      "source": "am instrument stdout (/tmp/scroll_instr.log); the JSON was not pulled before the emulator was recycled",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 66.1,
+          "p90": 86.6,
+          "p95": 94.9,
+          "p99": 139.9
+        },
+        "frameOverrunMs": {
+          "p50": 78.0,
+          "p90": 109.0,
+          "p95": 121.0,
+          "p99": 217.7
+        },
+        "frameCount": {
+          "median": 249,
+          "min": 178,
+          "max": 323
+        }
+      },
+      "memory": {
+        "memoryRssAnonMaxKb": {
+          "median": 114826,
+          "min": 92588,
+          "max": 137828
+        },
+        "memoryHeapSizeMaxKb": {
+          "median": 16392,
+          "min": 14316,
+          "max": 19550
+        }
+      }
+    },
+    "readerPageTurn": {
+      "status": "not_completed",
+      "reason": "Two gestures were tried. UiObject2.fling timed out waiting 5 s for the UI to idle on every page turn, so the first iteration did not finish in ~18 minutes. UiDevice.swipe (no idle wait) then blocked inside androidx.test.uiautomator.InteractionController.swipe (native input injection), confirmed by a thread dump in /data/anr/trace_00. The journey code is in macrobenchmark/src/main/kotlin/com/mylibrary/macrobenchmark/ReaderPageTurnBenchmark.kt and is expected to run on a physical device.",
+      "frame": null,
+      "memory": null
+    }
+  }
+}

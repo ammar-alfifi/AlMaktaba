@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -194,6 +195,9 @@ fun ReaderScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
+                            // The page viewport, tagged for the macrobenchmark. The tag is a
+                            // resource id only because the app root sets `testTagsAsResourceId`.
+                            .testTag("reader_page")
                             // The surface the gestures act on is also the one node a screen reader
                             // lands on: its click reveals the controls, its custom actions turn the
                             // page.
@@ -238,7 +242,9 @@ fun ReaderScreen(
             visible = state.isChromeVisible,
             enter = slideInVertically { -it },
             exit = slideOutVertically { -it },
-            modifier = Modifier.align(Alignment.TopCenter),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .testTag("reader_toolbar"),
         ) {
             ReaderTopBar(state = state, onIntent = onIntent, onBack = onBack, isSpeaking = isSpeaking)
         }

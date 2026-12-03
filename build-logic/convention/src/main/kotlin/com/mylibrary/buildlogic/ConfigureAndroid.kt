@@ -2,6 +2,7 @@ package com.mylibrary.buildlogic
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.dsl.TestExtension
 import com.mylibrary.buildlogic.AndroidConfig
 import com.mylibrary.buildlogic.KotlinConfig
 
@@ -92,3 +93,37 @@ private val COMMON_PACKAGING_EXCLUDES = setOf(
     "/META-INF/NOTICE*",
     "/META-INF/versions/9/OSGI-INF/MANIFEST.MF",
 )
+
+/**
+ * The Android settings shared by the two `com.android.test` modules: `:macrobenchmark` and
+ * `:baselineprofile`.
+ *
+ * A test module is not a library and not an application: it has no `buildTypes.release`, no
+ * `signingConfigs` of its own beyond the default debug one, and it is installed as an
+ * instrumentation APK beside the app it measures. It therefore gets its own overload rather than
+ * being forced through [configureMyLibraryAndroid], which would configure build types that do not
+ * exist on this extension.
+ *
+ * `compileSdk` is still 37: the test APK links against the same platform as the app, and the
+ * benchmark library's manifest merge expects it.
+ */
+internal fun TestExtension.configureMyLibraryTestAndroid() {
+    compileSdk = AndroidConfig.COMPILE_SDK
+
+    defaultConfig {
+        minSdk = AndroidConfig.MIN_SDK
+        targetSdk = AndroidConfig.TARGET_SDK
+        testInstrumentationRunner = AndroidConfig.TEST_INSTRUMENTATION_RUNNER
+    }
+
+    compileOptions {
+        sourceCompatibility = KotlinConfig.JAVA_VERSION
+        targetCompatibility = KotlinConfig.JAVA_VERSION
+    }
+
+    lint {
+        abortOnError = false
+        checkDependencies = true
+        warningsAsErrors = false
+    }
+}

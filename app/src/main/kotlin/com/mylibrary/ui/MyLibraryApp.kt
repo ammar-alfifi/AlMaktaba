@@ -1,5 +1,6 @@
 package com.mylibrary.ui
 
+import android.app.Activity
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -35,6 +36,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -81,6 +84,18 @@ import com.mylibrary.ui.navigation.Routes
 fun MyLibraryApp(viewModel: AppViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
+    // Tell the platform when the app is genuinely usable, not merely when the first frame is up.
+    //
+    // `timeToFullDisplayMs` is the startup number that includes loading the persisted settings and
+    // composing the shelf; without this call the platform only knows about the first frame, and the
+    // macrobenchmark's `StartupTimingMetric` has no full-display time to report. It is a no-op for
+    // the user — the system uses it for logs and for the benchmark — and it is called once, when
+    // the settings flow has produced its first value.
+    val activity = LocalContext.current as? Activity
+    LaunchedEffect(state.isReady) {
+        if (state.isReady) activity?.reportFullyDrawn()
+    }
+
     // Waiting for the persisted settings avoids painting the default theme and then immediately
     // repainting the user's — with a dark theme that flash is a white screen on every cold start.
     if (!state.isReady) {
@@ -93,7 +108,13 @@ fun MyLibraryApp(viewModel: AppViewModel = hiltViewModel()) {
     MyLibraryLocalized(state.settings.language) {
         MyLibraryTheme(settings = state.settings) {
             Surface(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    // Exposes every `testTag` in the tree as an Android resource id, which is the
+                    // only way UiAutomator can find a node in a minified release build: Compose's
+                    // own test tags are not resource ids, and R8 has renamed everything else.
+                    // The performance harness depends on this; it has no effect on the UI.
+                    .semantics { testTagsAsResourceId = true },
                 color = MaterialTheme.colorScheme.background,
             ) {
                 // **A first launch asks about colours before it shows a shelf.**

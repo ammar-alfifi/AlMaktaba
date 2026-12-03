@@ -41,6 +41,15 @@ truth = "1.4.5"
 mockk = "1.14.7"
 robolectric = "4.16"
 
+# Performance. These are the only dependencies the performance plan permits adding without a
+# separate written approval. Versions are the latest stable releases that resolve against AGP
+# 9.2.1; they are pinned here rather than floated so a measurement can be reproduced.
+benchmark = "1.5.0"
+baselineprofile = "1.5.0"
+uiautomator = "2.4.1"
+androidxTestRunner = "1.7.0"
+profileinstaller = "1.4.1"
+
 [libraries]
 # --- AndroidX core ---
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -120,6 +129,13 @@ truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
+# --- Performance: macrobenchmark, baseline profiles, UI automation ---
+androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-benchmark-common = { group = "androidx.benchmark", name = "benchmark-common", version.ref = "benchmark" }
+androidx-test-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
+
 # --- Build-logic only: compileOnly plugin classpath ---
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -131,6 +147,11 @@ hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-p
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+# A `com.android.test` module: the macrobenchmark and baseline-profile generators. It is a test
+# APK that instruments the app, not a library, so it gets its own convention plugin.
+android-test = { id = "com.android.test", version.ref = "agp" }
+# Generates and packages baseline profiles. Applied to `:app` and `:baselineprofile`.
+androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "baselineprofile" }
 # `org.jetbrains.kotlin.android` is intentionally absent: AGP 9 compiles Kotlin itself.
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

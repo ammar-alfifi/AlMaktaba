@@ -66,6 +66,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -299,7 +300,11 @@ fun LibraryScreen(
                     ),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxSize(),
+                    // The macrobenchmark finds the shelf by this id. It is a resource id only
+                    // because the app root sets `testTagsAsResourceId`; see `MyLibraryApp`.
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag("library_grid"),
                 ) {
                     items(items = state.items, key = { it.book.id }) { item ->
                         // The tap handlers are remembered on the book's identity and read the
@@ -346,7 +351,9 @@ fun LibraryScreen(
                     // clearance here is only about the button.
                     contentPadding = PaddingValues(bottom = Spacing.FabClearance),
                     state = listState,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag("library_list"),
                 ) {
                     items(items = state.items, key = { it.book.id }) { item ->
                         // Remembered for the same reason as the grid's handlers above: a fresh
@@ -817,6 +824,10 @@ private fun ImportFab(onPickFiles: () -> Unit, onPickFolder: () -> Unit) {
     Box {
         ExtendedFloatingActionButton(
             onClick = { menuOpen = true },
+            // Tagged so the seeding script can find it in a minified build. The FAB's label is
+            // merged into the button's semantics and is not exposed as its own node, which made
+            // text-based lookup fail; a resource id is stable.
+            modifier = Modifier.testTag("library_add"),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
             text = { Text(stringResource(R.string.lib_import_add)) },
         )
@@ -862,7 +873,10 @@ private fun FolderChipRow(
     androidx.compose.foundation.lazy.LazyRow(
         contentPadding = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.ExtraSmall),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-        modifier = Modifier.fillMaxWidth(),
+        // Tagged so the benchmark can scroll the row when the folder it needs is off-screen.
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("folder_chips"),
     ) {
         item {
             FilterChip(
