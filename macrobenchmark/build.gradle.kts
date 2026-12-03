@@ -27,6 +27,12 @@ android {
         if (providers.gradleProperty("benchmark.suppressEmulator").isPresent) {
             testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
         }
+
+        // Changing this argument forces `connectedBenchmarkAndroidTest` to run again without
+        // `--rerun-tasks`, which would reinstall the target app and wipe its seeded library.
+        // It is passed to instrumentation as metadata only; no journey reads it.
+        testInstrumentationRunnerArguments["perf.runId"] =
+            providers.gradleProperty("perf.runId").getOrElse("1")
     }
 
     buildTypes {

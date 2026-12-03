@@ -41,7 +41,7 @@ if ! command -v "$ADB" >/dev/null 2>&1; then
     exit 1
 fi
 
-if [ "$( "$ADB" devices | grep -c ' device$' )" -lt 1 ]; then
+if [ "$( "$ADB" devices | grep -cE '[[:space:]]device[[:space:]]*$' )" -lt 1 ]; then
     echo "No device connected. Stage 0 measurements require a real device; an emulator is only a smoke test." >&2
     exit 1
 fi

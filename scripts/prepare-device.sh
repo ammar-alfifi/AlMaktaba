@@ -34,6 +34,20 @@ echo "==> airplane mode on (no network, no background radio)"
 echo "==> unplugging (simulated on an emulator; unplug the cable on a real device)"
 "$ADB" shell dumpsys battery unplug >/dev/null 2>&1 || true
 
+echo "==> disabling radios not needed by the journeys (emulator only)"
+"$ADB" shell svc wifi disable >/dev/null 2>&1 || true
+"$ADB" shell svc bluetooth disable >/dev/null 2>&1 || true
+"$ADB" shell setprop persist.sys.modemsim.no_sim 1 >/dev/null 2>&1 || true
+
+echo "==> making virtio-blk look like a fast SSD to the guest"
+# The guest reports rotational=1 and mq-deadline for /dev/vda; correct it so the
+# benchmark's I/O path matches a real device instead of a spinning disk.
+"$ADB" shell "for q in /sys/block/vd{a,b,c,d,e}/queue; do
+  [ -w \"\$q/rotational\" ] && echo 0 > \"\$q/rotational\" 2>/dev/null || true
+  [ -w \"\$q/scheduler\" ] && echo none > \"\$q/scheduler\" 2>/dev/null || true
+  [ -w \"\$q/read_ahead_kb\" ] && echo 256 > \"\$q/read_ahead_kb\" 2>/dev/null || true
+done" >/dev/null 2>&1 || true
+
 echo "==> stopping background apps"
 "$ADB" shell am kill-all >/dev/null 2>&1 || true
 "$ADB" shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true

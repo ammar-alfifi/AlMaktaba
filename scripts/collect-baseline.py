@@ -47,8 +47,20 @@ def device_info() -> dict:
         "release": adb("shell", "getprop", "ro.build.version.release"),
         "abi": adb("shell", "getprop", "ro.product.cpu.abi"),
         "fingerprint": adb("shell", "getprop", "ro.build.fingerprint"),
-        "is_emulator": "generic" in adb("shell", "getprop", "ro.product.device")
-        or "sdk_gphone" in adb("shell", "getprop", "ro.product.device"),
+        # Two emulator images are in use here: Google APIs (`sdk_gphone64_x86_64`) and the
+        # leaner AOSP image (`Android SDK built for x86_64`, device `emu64x`). Checking only
+        # `generic`/`sdk_gphone` mislabels the latter as a physical device, which would make an
+        # emulator number look authoritative. Check the model and fingerprint as well.
+        "is_emulator": any(
+            token in " ".join(
+                (
+                    adb("shell", "getprop", "ro.product.device"),
+                    adb("shell", "getprop", "ro.product.model"),
+                    adb("shell", "getprop", "ro.build.fingerprint"),
+                )
+            ).lower()
+            for token in ("generic", "sdk_gphone", "sdk_phone", "emu64", "goldfish", "ranchu")
+        ),
     }
 
 
@@ -161,12 +173,29 @@ def main() -> int:
                         sampled.get("frameOverrunMs", metrics.get("frameOverrunMs", {}))
                     ),
                 }
-            if "memoryUsage" in metrics or "memoryUsage" in sampled:
-                entry["memory"] = {
-                    "memoryUsage": metric_summary(
-                        sampled.get("memoryUsage", metrics.get("memoryUsage", {}))
-                    )
+                # `FrameTimingMetric` reports `frameCount` separately from the sampled frame
+                # durations. It is the only way to tell a journey that actually animated from one
+                # that rendered nothing, so it belongs in the baseline next to the percentiles.
+                if "frameCount" in metrics:
+                    entry["frame"]["frameCount"] = metric_summary(metrics["frameCount"])
+
+            # Benchmark 1.5's `MemoryUsageMetric` emits one metric per counter rather than a
+            # single `memoryUsage` object. Keep every one of them — there is no single number that
+            # describes memory, and the plan needs the peak RSS in particular.
+            memory = {
+                name: metric_summary(value)
+                for name, value in metrics.items()
+                if name.startswith("memory")
+            }
+            memory.update(
+                {
+                    name: metric_summary(value)
+                    for name, value in sampled.items()
+                    if name.startswith("memory")
                 }
+            )
+            if memory:
+                entry["memory"] = memory
             journeys[name] = entry
 
     device = device_info()

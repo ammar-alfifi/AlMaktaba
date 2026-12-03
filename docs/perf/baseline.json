@@ -1,26 +1,161 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-03T14:00:00Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T19:50:32.289847+00:00",
   "authoritative": false,
-  "note": "These numbers were produced on an Android emulator (sdk_gphone64_x86_64, API 35, software GPU). The performance plan requires a physical device with Release + R8; emulator numbers are a smoke test only and must not be used as a baseline for the later stages. The reader journey did not complete: UiAutomator's fling waits 5 s for the UI to idle, and the emulator's page-turn animation never settled inside that window, so the first iteration never finished. See docs/perf/REPORT.md.",
+  "note": "Measured on emulator-5556 (AOSP x86_64, API 35, host GPU). All three journeys completed on the benchmark build (release R8 + shrink, profileable). authoritative=false is deliberate: the plan accepts only a physical device as a baseline. These numbers are a complete, repeatable smoke measurement and must not be used to declare Stage 0 done.",
   "device": {
     "serial": "emulator-5556",
-    "model": "sdk_gphone64_x86_64",
-    "device": "emu64xa",
-    "manufacturer": "Google",
+    "model": "Android SDK built for x86_64",
+    "device": "emu64x",
+    "manufacturer": "unknown",
     "sdk": "35",
     "release": "15",
     "abi": "x86_64",
+    "fingerprint": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
     "is_emulator": true,
-    "gpu": "swiftshader_indirect (software)"
+    "gpu": "host (AMD Radeon 820M / radeonsi, OpenGL ES translation)"
   },
   "build": {
-    "variant": "benchmark (initWith release: R8 + resource shrinking, profileable, debug-signed)",
+    "variant": "benchmark (initWith release: R8 + resource shrinking, profileable)",
     "compilationMode": "None (no baseline profile yet; Stage 1 switches to Partial/Require)",
     "iterations": 10,
     "warmup": 1,
     "appVersionName": "1.0.1",
-    "appVersionCode": 2
+    "appVersionCode": 2,
+    "debugSigned": true
+  },
+  "journeys": {
+    "libraryScroll": {
+      "source": "docs/perf/baseline-run2.json (collected from macrobenchmark benchmarkData.json, run 2/2)",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 2.719,
+          "p90": 3.95,
+          "p99": 5.108,
+          "min": 1.963,
+          "max": 33.903,
+          "count": 9479
+        },
+        "frameOverrunMs": {
+          "p50": -12.385,
+          "p90": -11.236,
+          "p99": -8.614,
+          "min": -13.393,
+          "max": 33.278,
+          "count": 9479
+        },
+        "frameCount": {
+          "p50": 950.5,
+          "p90": 962.0,
+          "p99": 962.0,
+          "min": 905.0,
+          "max": 962.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 13655.5,
+          "p90": 14385.1,
+          "p99": 15204.01,
+          "min": 12835.0,
+          "max": 15295.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 115680.0,
+          "p90": 125235.6,
+          "p99": 130254.36,
+          "min": 102808.0,
+          "max": 130812.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 92344.0,
+          "p90": 92764.0,
+          "p99": 92764.0,
+          "min": 92144.0,
+          "max": 92764.0,
+          "count": 10
+        }
+      }
+    },
+    "readerPageTurn": {
+      "source": "docs/perf/baseline-run2.json (collected from macrobenchmark benchmarkData.json, run 2/2)",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 3.81,
+          "p90": 7.886,
+          "p99": 18.569,
+          "min": 1.39,
+          "max": 46.515,
+          "count": 8442
+        },
+        "frameOverrunMs": {
+          "p50": -4.081,
+          "p90": -0.356,
+          "p99": 3.848,
+          "min": -13.572,
+          "max": 57.689,
+          "count": 8442
+        },
+        "frameCount": {
+          "p50": 848.0,
+          "p90": 863.1,
+          "p99": 863.91,
+          "min": 793.0,
+          "max": 864.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 52310.0,
+          "p90": 52485.0,
+          "p99": 52501.2,
+          "min": 52264.0,
+          "max": 52503.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 304258.0,
+          "p90": 305004.4,
+          "p99": 307599.64,
+          "min": 288996.0,
+          "max": 307888.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 96852.0,
+          "p90": 96948.0,
+          "p99": 96948.0,
+          "min": 96492.0,
+          "max": 96948.0,
+          "count": 10
+        }
+      }
+    },
+    "coldStartup": {
+      "source": "docs/perf/baseline-run2.json (collected from macrobenchmark benchmarkData.json, run 2/2)",
+      "startup": {
+        "timeToInitialDisplayMs": {
+          "p50": 161.857,
+          "p90": 181.621,
+          "p99": 187.307,
+          "min": 151.288,
+          "max": 187.938,
+          "count": 10
+        },
+        "timeToFullDisplayMs": {
+          "p50": 291.537,
+          "p90": 304.225,
+          "p99": 321.648,
+          "min": 268.693,
+          "max": 323.584,
+          "count": 10
+        }
+      }
+    }
   },
   "fixtures": {
     "libraryBooks": 1208,
@@ -29,69 +164,699 @@
     "missingCovers": 5,
     "cbr": "skipped: no RAR writer is installed on the fixture host"
   },
-  "journeys": {
-    "coldStartup": {
-      "status": "measured",
-      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
-      "startup": {
-        "timeToInitialDisplayMs": {
-          "p50": 836.06,
-          "p90": null,
-          "p99": null,
-          "min": 684.63,
-          "max": 1032.22,
-          "count": 10
-        },
-        "timeToFullDisplayMs": {
-          "p50": 2036.2,
-          "p90": null,
-          "p99": null,
-          "min": 1869.49,
-          "max": 2409.93,
-          "count": 10
-        }
-      }
-    },
-    "libraryScroll": {
-      "status": "measured",
-      "source": "am instrument stdout (/tmp/scroll_instr.log); the JSON was not pulled before the emulator was recycled",
-      "frame": {
-        "frameDurationCpuMs": {
-          "p50": 66.1,
-          "p90": 86.6,
-          "p95": 94.9,
-          "p99": 139.9
-        },
-        "frameOverrunMs": {
-          "p50": 78.0,
-          "p90": 109.0,
-          "p95": 121.0,
-          "p99": 217.7
-        },
-        "frameCount": {
-          "median": 249,
-          "min": 178,
-          "max": 323
-        }
+  "runs": {
+    "count": 2,
+    "snapshots": [
+      "docs/perf/baseline-run1.json",
+      "docs/perf/baseline-run2.json"
+    ],
+    "collector": "scripts/collect-baseline.py",
+    "compare": "scripts/compare-baselines.py"
+  },
+  "repeatability": {
+    "previous": "docs/perf/baseline-run1.json",
+    "current": "docs/perf/baseline.json",
+    "headlineMetrics": [
+      "coldStartup.startup.timeToFullDisplayMs.p50",
+      "libraryScroll.frame.frameDurationCpuMs.p50",
+      "readerPageTurn.frame.frameDurationCpuMs.p50"
+    ],
+    "headlineWithin10Percent": true,
+    "allMetricsWithin10Percent": false,
+    "authoritativeGate": "not_met_on_emulator",
+    "checks": [
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
       },
-      "memory": {
-        "memoryRssAnonMaxKb": {
-          "median": 114826,
-          "min": 92588,
-          "max": 137828
-        },
-        "memoryHeapSizeMaxKb": {
-          "median": 16392,
-          "min": 14316,
-          "max": 19550
-        }
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.max",
+        "headline": false,
+        "previous": 310.673,
+        "current": 323.584,
+        "deltaPercent": 4.16,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.min",
+        "headline": false,
+        "previous": 268.605,
+        "current": 268.693,
+        "deltaPercent": 0.03,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.p50",
+        "headline": true,
+        "previous": 297.079,
+        "current": 291.537,
+        "deltaPercent": -1.87,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.p90",
+        "headline": false,
+        "previous": 310.159,
+        "current": 304.225,
+        "deltaPercent": -1.91,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToFullDisplayMs.p99",
+        "headline": false,
+        "previous": 310.621,
+        "current": 321.648,
+        "deltaPercent": 3.55,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.max",
+        "headline": false,
+        "previous": 174.743,
+        "current": 187.938,
+        "deltaPercent": 7.55,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.min",
+        "headline": false,
+        "previous": 145.065,
+        "current": 151.288,
+        "deltaPercent": 4.29,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.p50",
+        "headline": false,
+        "previous": 162.705,
+        "current": 161.857,
+        "deltaPercent": -0.52,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.p90",
+        "headline": false,
+        "previous": 171.634,
+        "current": 181.621,
+        "deltaPercent": 5.82,
+        "within10Percent": true
+      },
+      {
+        "metric": "coldStartup.startup.timeToInitialDisplayMs.p99",
+        "headline": false,
+        "previous": 174.432,
+        "current": 187.307,
+        "deltaPercent": 7.38,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.max",
+        "headline": false,
+        "previous": 962.0,
+        "current": 962.0,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.min",
+        "headline": false,
+        "previous": 924.0,
+        "current": 905.0,
+        "deltaPercent": -2.06,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.p50",
+        "headline": false,
+        "previous": 948.0,
+        "current": 950.5,
+        "deltaPercent": 0.26,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.p90",
+        "headline": false,
+        "previous": 961.1,
+        "current": 962.0,
+        "deltaPercent": 0.09,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameCount.p99",
+        "headline": false,
+        "previous": 961.91,
+        "current": 962.0,
+        "deltaPercent": 0.01,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.count",
+        "headline": false,
+        "previous": 9468,
+        "current": 9479,
+        "deltaPercent": 0.12,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.max",
+        "headline": false,
+        "previous": 87.4,
+        "current": 33.903,
+        "deltaPercent": -61.21,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.min",
+        "headline": false,
+        "previous": 1.953,
+        "current": 1.963,
+        "deltaPercent": 0.51,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.p50",
+        "headline": true,
+        "previous": 2.895,
+        "current": 2.719,
+        "deltaPercent": -6.08,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.p90",
+        "headline": false,
+        "previous": 4.382,
+        "current": 3.95,
+        "deltaPercent": -9.86,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameDurationCpuMs.p99",
+        "headline": false,
+        "previous": 7.369,
+        "current": 5.108,
+        "deltaPercent": -30.68,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.count",
+        "headline": false,
+        "previous": 9468,
+        "current": 9479,
+        "deltaPercent": 0.12,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.max",
+        "headline": false,
+        "previous": 98.198,
+        "current": 33.278,
+        "deltaPercent": -66.11,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.min",
+        "headline": false,
+        "previous": -13.256,
+        "current": -13.393,
+        "deltaPercent": 1.03,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.p50",
+        "headline": false,
+        "previous": -12.216,
+        "current": -12.385,
+        "deltaPercent": 1.38,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.p90",
+        "headline": false,
+        "previous": -10.775,
+        "current": -11.236,
+        "deltaPercent": 4.28,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.frame.frameOverrunMs.p99",
+        "headline": false,
+        "previous": -7.019,
+        "current": -8.614,
+        "deltaPercent": 22.72,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.max",
+        "headline": false,
+        "previous": 15499.0,
+        "current": 15295.0,
+        "deltaPercent": -1.32,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.min",
+        "headline": false,
+        "previous": 13353.0,
+        "current": 12835.0,
+        "deltaPercent": -3.88,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.p50",
+        "headline": false,
+        "previous": 14038.5,
+        "current": 13655.5,
+        "deltaPercent": -2.73,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.p90",
+        "headline": false,
+        "previous": 15495.4,
+        "current": 14385.1,
+        "deltaPercent": -7.17,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryHeapSizeMaxKb.p99",
+        "headline": false,
+        "previous": 15498.64,
+        "current": 15204.01,
+        "deltaPercent": -1.9,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.max",
+        "headline": false,
+        "previous": 155292.0,
+        "current": 130812.0,
+        "deltaPercent": -15.76,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.min",
+        "headline": false,
+        "previous": 105764.0,
+        "current": 102808.0,
+        "deltaPercent": -2.79,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.p50",
+        "headline": false,
+        "previous": 145016.0,
+        "current": 115680.0,
+        "deltaPercent": -20.23,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.p90",
+        "headline": false,
+        "previous": 154154.4,
+        "current": 125235.6,
+        "deltaPercent": -18.76,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssAnonMaxKb.p99",
+        "headline": false,
+        "previous": 155178.24,
+        "current": 130254.36,
+        "deltaPercent": -16.06,
+        "within10Percent": false
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.max",
+        "headline": false,
+        "previous": 94276.0,
+        "current": 92764.0,
+        "deltaPercent": -1.6,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.min",
+        "headline": false,
+        "previous": 93824.0,
+        "current": 92144.0,
+        "deltaPercent": -1.79,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.p50",
+        "headline": false,
+        "previous": 93988.0,
+        "current": 92344.0,
+        "deltaPercent": -1.75,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.p90",
+        "headline": false,
+        "previous": 94268.8,
+        "current": 92764.0,
+        "deltaPercent": -1.6,
+        "within10Percent": true
+      },
+      {
+        "metric": "libraryScroll.memory.memoryRssFileMaxKb.p99",
+        "headline": false,
+        "previous": 94275.28,
+        "current": 92764.0,
+        "deltaPercent": -1.6,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.max",
+        "headline": false,
+        "previous": 878.0,
+        "current": 864.0,
+        "deltaPercent": -1.59,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.min",
+        "headline": false,
+        "previous": 790.0,
+        "current": 793.0,
+        "deltaPercent": 0.38,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.p50",
+        "headline": false,
+        "previous": 845.5,
+        "current": 848.0,
+        "deltaPercent": 0.3,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.p90",
+        "headline": false,
+        "previous": 873.5,
+        "current": 863.1,
+        "deltaPercent": -1.19,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameCount.p99",
+        "headline": false,
+        "previous": 877.55,
+        "current": 863.91,
+        "deltaPercent": -1.55,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.count",
+        "headline": false,
+        "previous": 8433,
+        "current": 8442,
+        "deltaPercent": 0.11,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.max",
+        "headline": false,
+        "previous": 77.77,
+        "current": 46.515,
+        "deltaPercent": -40.19,
+        "within10Percent": false
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.min",
+        "headline": false,
+        "previous": 1.311,
+        "current": 1.39,
+        "deltaPercent": 6.03,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.p50",
+        "headline": true,
+        "previous": 3.916,
+        "current": 3.81,
+        "deltaPercent": -2.71,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.p90",
+        "headline": false,
+        "previous": 8.277,
+        "current": 7.886,
+        "deltaPercent": -4.72,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameDurationCpuMs.p99",
+        "headline": false,
+        "previous": 21.506,
+        "current": 18.569,
+        "deltaPercent": -13.66,
+        "within10Percent": false
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.count",
+        "headline": false,
+        "previous": 8433,
+        "current": 8442,
+        "deltaPercent": 0.11,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.max",
+        "headline": false,
+        "previous": 91.577,
+        "current": 57.689,
+        "deltaPercent": -37.0,
+        "within10Percent": false
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.min",
+        "headline": false,
+        "previous": -13.162,
+        "current": -13.572,
+        "deltaPercent": 3.12,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.p50",
+        "headline": false,
+        "previous": -4.349,
+        "current": -4.081,
+        "deltaPercent": -6.16,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.p90",
+        "headline": false,
+        "previous": -0.191,
+        "current": -0.356,
+        "deltaPercent": 86.39,
+        "within10Percent": false
+      },
+      {
+        "metric": "readerPageTurn.frame.frameOverrunMs.p99",
+        "headline": false,
+        "previous": 6.83,
+        "current": 3.848,
+        "deltaPercent": -43.66,
+        "within10Percent": false
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.max",
+        "headline": false,
+        "previous": 52536.0,
+        "current": 52503.0,
+        "deltaPercent": -0.06,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.min",
+        "headline": false,
+        "previous": 52424.0,
+        "current": 52264.0,
+        "deltaPercent": -0.31,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.p50",
+        "headline": false,
+        "previous": 52481.0,
+        "current": 52310.0,
+        "deltaPercent": -0.33,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.p90",
+        "headline": false,
+        "previous": 52513.5,
+        "current": 52485.0,
+        "deltaPercent": -0.05,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryHeapSizeMaxKb.p99",
+        "headline": false,
+        "previous": 52533.75,
+        "current": 52501.2,
+        "deltaPercent": -0.06,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.max",
+        "headline": false,
+        "previous": 312208.0,
+        "current": 307888.0,
+        "deltaPercent": -1.38,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.min",
+        "headline": false,
+        "previous": 293420.0,
+        "current": 288996.0,
+        "deltaPercent": -1.51,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.p50",
+        "headline": false,
+        "previous": 308460.0,
+        "current": 304258.0,
+        "deltaPercent": -1.36,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.p90",
+        "headline": false,
+        "previous": 311617.6,
+        "current": 305004.4,
+        "deltaPercent": -2.12,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssAnonMaxKb.p99",
+        "headline": false,
+        "previous": 312148.96,
+        "current": 307599.64,
+        "deltaPercent": -1.46,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.count",
+        "headline": false,
+        "previous": 10,
+        "current": 10,
+        "deltaPercent": 0.0,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.max",
+        "headline": false,
+        "previous": 97392.0,
+        "current": 96948.0,
+        "deltaPercent": -0.46,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.min",
+        "headline": false,
+        "previous": 97000.0,
+        "current": 96492.0,
+        "deltaPercent": -0.52,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.p50",
+        "headline": false,
+        "previous": 97324.0,
+        "current": 96852.0,
+        "deltaPercent": -0.48,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.p90",
+        "headline": false,
+        "previous": 97392.0,
+        "current": 96948.0,
+        "deltaPercent": -0.46,
+        "within10Percent": true
+      },
+      {
+        "metric": "readerPageTurn.memory.memoryRssFileMaxKb.p99",
+        "headline": false,
+        "previous": 97392.0,
+        "current": 96948.0,
+        "deltaPercent": -0.46,
+        "within10Percent": true
       }
-    },
-    "readerPageTurn": {
-      "status": "not_completed",
-      "reason": "Two gestures were tried. UiObject2.fling timed out waiting 5 s for the UI to idle on every page turn, so the first iteration did not finish in ~18 minutes. UiDevice.swipe (no idle wait) then blocked inside androidx.test.uiautomator.InteractionController.swipe (native input injection), confirmed by a thread dump in /data/anr/trace_00. The journey code is in macrobenchmark/src/main/kotlin/com/mylibrary/macrobenchmark/ReaderPageTurnBenchmark.kt and is expected to run on a physical device.",
-      "frame": null,
-      "memory": null
-    }
+    ]
   }
 }

@@ -26,7 +26,7 @@ for arg in "$@"; do
     esac
 done
 
-if [ "$( "$ADB" devices | grep -c ' device$' )" -lt 1 ]; then
+if [ "$( "$ADB" devices | grep -cE '[[:space:]]device[[:space:]]*$' )" -lt 1 ]; then
     echo "No device connected." >&2
     exit 1
 fi

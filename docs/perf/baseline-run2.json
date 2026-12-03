@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T19:41:35.130425+00:00",
+  "authoritative": false,
+  "note": "authoritative=false means these numbers came from an emulator or were not marked with --authoritative. The performance plan requires a physical device; treat non-authoritative numbers as a smoke test, not a baseline.",
+  "device": {
+    "serial": "emulator-5556",
+    "model": "Android SDK built for x86_64",
+    "device": "emu64x",
+    "manufacturer": "unknown",
+    "sdk": "35",
+    "release": "15",
+    "abi": "x86_64",
+    "fingerprint": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+    "is_emulator": true,
+    "gpu": "host (AMD Radeon 820M / radeonsi, OpenGL ES translation)"
+  },
+  "build": {
+    "variant": "benchmark (initWith release: R8 + resource shrinking, profileable)",
+    "compilationMode": "None (no baseline profile yet; Stage 1 switches to Partial/Require)",
+    "iterations": 10
+  },
+  "journeys": {
+    "libraryScroll": {
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 2.719,
+          "p90": 3.95,
+          "p99": 5.108,
+          "min": 1.963,
+          "max": 33.903,
+          "count": 9479
+        },
+        "frameOverrunMs": {
+          "p50": -12.385,
+          "p90": -11.236,
+          "p99": -8.614,
+          "min": -13.393,
+          "max": 33.278,
+          "count": 9479
+        },
+        "frameCount": {
+          "p50": 950.5,
+          "p90": 962.0,
+          "p99": 962.0,
+          "min": 905.0,
+          "max": 962.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 13655.5,
+          "p90": 14385.1,
+          "p99": 15204.01,
+          "min": 12835.0,
+          "max": 15295.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 115680.0,
+          "p90": 125235.6,
+          "p99": 130254.36,
+          "min": 102808.0,
+          "max": 130812.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 92344.0,
+          "p90": 92764.0,
+          "p99": 92764.0,
+          "min": 92144.0,
+          "max": 92764.0,
+          "count": 10
+        }
+      }
+    },
+    "readerPageTurn": {
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 3.81,
+          "p90": 7.886,
+          "p99": 18.569,
+          "min": 1.39,
+          "max": 46.515,
+          "count": 8442
+        },
+        "frameOverrunMs": {
+          "p50": -4.081,
+          "p90": -0.356,
+          "p99": 3.848,
+          "min": -13.572,
+          "max": 57.689,
+          "count": 8442
+        },
+        "frameCount": {
+          "p50": 848.0,
+          "p90": 863.1,
+          "p99": 863.91,
+          "min": 793.0,
+          "max": 864.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 52310.0,
+          "p90": 52485.0,
+          "p99": 52501.2,
+          "min": 52264.0,
+          "max": 52503.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 304258.0,
+          "p90": 305004.4,
+          "p99": 307599.64,
+          "min": 288996.0,
+          "max": 307888.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 96852.0,
+          "p90": 96948.0,
+          "p99": 96948.0,
+          "min": 96492.0,
+          "max": 96948.0,
+          "count": 10
+        }
+      }
+    },
+    "coldStartup": {
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "startup": {
+        "timeToInitialDisplayMs": {
+          "p50": 161.857,
+          "p90": 181.621,
+          "p99": 187.307,
+          "min": 151.288,
+          "max": 187.938,
+          "count": 10
+        },
+        "timeToFullDisplayMs": {
+          "p50": 291.537,
+          "p90": 304.225,
+          "p99": 321.648,
+          "min": 268.693,
+          "max": 323.584,
+          "count": 10
+        }
+      }
+    }
+  }
+}

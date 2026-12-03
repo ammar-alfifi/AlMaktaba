@@ -50,21 +50,24 @@ class ReaderPageTurnBenchmark {
             BenchmarkTarget.NODE_TIMEOUT_MS,
         ) ?: error("Reader page container not found after opening the benchmark book.")
 
-        // A raw swipe rather than `UiObject2.fling`: `fling` waits up to five seconds for the UI
-        // to go idle, and a page-turn animation on a slow device does not settle inside that
-        // window — the journey then spends five seconds per turn and never finishes. `swipe` sends
-        // the same gesture without the idle wait, and the short explicit wait below is enough for
-        // the pager to accept the next one. The frames are still captured by `FrameTimingMetric`.
+        // Inject the gesture with `input swipe` rather than UiAutomator's own APIs. Both
+        // `UiObject2.fling` and `UiDevice.swipe` go through `InteractionController`, which waits
+        // for a Choreographer frame in the *instrumentation* process; that process has no window,
+        // so the wait never completes and a page turn hangs for five seconds (or forever) regardless
+        // of how fast the app under test is. The shell `input` command injects the same touch through
+        // a separate process, and `FrameTimingMetric` still captures the app's frames.
         val bounds = page.visibleBounds
         val y = bounds.centerY()
         val margin = device.displayWidth / 10
+        val left = bounds.left + margin
+        val right = bounds.right - margin
         repeat(50) {
-            device.swipe(bounds.right - margin, y, bounds.left + margin, y, 10)
-            device.waitForIdle(400)
+            device.executeShellCommand("input swipe $right $y $left $y 100")
+            Thread.sleep(60)
         }
         repeat(50) {
-            device.swipe(bounds.left + margin, y, bounds.right - margin, y, 10)
-            device.waitForIdle(400)
+            device.executeShellCommand("input swipe $left $y $right $y 100")
+            Thread.sleep(60)
         }
     }
 
