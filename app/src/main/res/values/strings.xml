@@ -22,6 +22,11 @@
 
     <!-- Content descriptions -->
 
+    <!-- Continue-reading widget -->
+    <string name="widget_description">أكمل القراءة من حيث توقفت</string>
+    <string name="widget_empty">لا يوجد كتاب قيد القراءة بعد</string>
+    <string name="widget_open_library">افتح المكتبة</string>
+
     <!-- Launcher shortcut -->
     <string name="shortcut_search_short">بحث</string>
     <string name="shortcut_search_long">ابحث في مكتبتك</string>

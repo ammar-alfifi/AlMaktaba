@@ -48,7 +48,8 @@ class SearchIndexRepositoryImpl @Inject constructor(
     override suspend fun search(query: String, limitPerBook: Int): Map<Long, List<SearchHit>> =
         withContext(dispatchers.io) {
             val pattern = "%${query.toLikePatternBody()}%"
-            dao.searchChunks(pattern, MAX_ROWS)
+            val normalizedPattern = "%${com.mylibrary.core.common.ArabicText.normalizeForSearch(query).toLikePatternBody()}%"
+            dao.searchChunks(pattern, normalizedPattern, MAX_ROWS)
                 .groupBy { it.bookId }
                 .mapValues { (_, chunks) ->
                     chunks.mapNotNull { it.toHit(query) }.take(limitPerBook)
@@ -74,11 +75,20 @@ private fun IndexedChunk.toEntity(bookId: Long): SearchIndexEntity = SearchIndex
     label = label,
     locator = locator.encoded(),
     text = text,
+    textNormalized = com.mylibrary.core.common.ArabicText.normalizeForSearch(text),
 )
 
 /** Turns one indexed unit into a hit, or `null` when its locator no longer parses. */
 private fun SearchIndexEntity.toHit(query: String): SearchHit? {
-    val snippet = buildSnippet(text, query) ?: return null
+    // Dual-column search: a hit may come from the normalised column while the raw text carries
+    // diacritics the query lacked. Snippet from the raw text when possible; otherwise from the
+    // normalised text (offsets then describe the normalised form, which the reader re-searches
+    // in the live document anyway).
+    val snippet = buildSnippet(text, query)
+        ?: com.mylibrary.core.common.ArabicText.normalizeForSearch(query)
+            .split(' ')
+            .firstNotNullOfOrNull { stem -> buildSnippet(textNormalized, stem) }
+        ?: return null
     val parsed = ReadingLocator.parse(locator) ?: return null
     return SearchHit(
         locator = parsed,

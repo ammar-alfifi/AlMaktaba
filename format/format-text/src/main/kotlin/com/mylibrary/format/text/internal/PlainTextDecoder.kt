@@ -62,14 +62,22 @@ internal object PlainTextDecoder {
      * @param stream consumed to its end but not closed — the caller owns it and closes it, which is
      *   what lets the engine open a source with `use { }` around a single call.
      */
-    fun decode(stream: InputStream, sizeHintBytes: Long = 0L): DecodedText {
+    fun decode(
+        stream: InputStream,
+        sizeHintBytes: Long = 0L,
+        charsetOverride: Charset? = null,
+    ): DecodedText {
         val buffered = BufferedInputStream(stream, READ_BUFFER_BYTES)
 
         // Sniff the head of the file, then hand the reader those same bytes followed by the rest, so
         // the caller's stream is consumed exactly once and the sample is not read twice.
         val sample = ByteArray(TextCharsetDetector.SAMPLE_BYTES)
         val sampleLength = readSample(buffered, sample)
-        val detected = TextCharsetDetector.detect(sample, sampleLength)
+        // A per-file manual override (stored in book_meta, PLAN 1.5) wins over detection; its
+        // BOM is still honoured so a UTF-8 BOM does not become a stray zero-width character.
+        val detected = charsetOverride?.let { override ->
+            DetectedCharset(override, bomLengthFor(override, sample, sampleLength))
+        } ?: TextCharsetDetector.detect(sample, sampleLength)
 
         val body = ByteArrayInputStream(sample, detected.bomLength, sampleLength - detected.bomLength)
         val reader = InputStreamReader(SequenceInputStream(body, buffered), detected.charset)
@@ -87,6 +95,19 @@ internal object PlainTextDecoder {
         }
 
         return DecodedText(normalizeLineEndings(text), detected.charset, suspicious)
+    }
+
+    private fun bomLengthFor(charset: Charset, sample: ByteArray, length: Int): Int {
+        val name = charset.name().uppercase()
+        fun startsWith(vararg bytes: Int): Boolean =
+            length >= bytes.size && bytes.indices.all { sample[it].toInt() and 0xFF == bytes[it] }
+        return when {
+            "UTF-16LE" in name && startsWith(0xFF, 0xFE) -> 2
+            "UTF-16BE" in name && startsWith(0xFE, 0xFF) -> 2
+            "UTF_16" == name && (startsWith(0xFF, 0xFE) || startsWith(0xFE, 0xFF)) -> 2
+            "UTF-8" in name && startsWith(0xEF, 0xBB, 0xBF) -> 3
+            else -> 0
+        }
     }
 
     /**

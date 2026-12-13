@@ -57,6 +57,19 @@ sealed interface SettingsIntent {
 
     /** The interface's own settings back to their defaults; reading settings are untouched. */
     data object ResetToDefaults : SettingsIntent
+
+    /** Asks the ViewModel to build the full-library backup ZIP (the screen then writes it via SAF). */
+    data object ExportBackupRequested : SettingsIntent
+
+    /** The screen finished writing [SettingsEffect.BackupBytesReady] to the picked file. */
+    data class BackupExportFinished(val success: Boolean) : SettingsIntent
+
+    /** The screen read a picked backup file; the ViewModel merges it. */
+    data class ImportBackupBytes(val bytes: ByteArray) : SettingsIntent {
+        override fun equals(other: Any?): Boolean =
+            other is ImportBackupBytes && bytes.contentEquals(other.bytes)
+        override fun hashCode(): Int = bytes.contentHashCode()
+    }
 }
 
 /**
@@ -70,4 +83,16 @@ sealed interface SettingsIntent {
 sealed interface SettingsEffect {
 
     data class ShowMessage(@param:StringRes val messageResId: Int) : SettingsEffect
+
+    /**
+     * A built backup ZIP for the screen to write to the file the user picked.
+     *
+     * Carried as an effect (not state) because the bytes are consumed exactly once, by the
+     * export picker callback; keeping megabytes of ZIP in persistent UI state would be wrong.
+     */
+    class BackupBytesReady(val bytes: ByteArray) : SettingsEffect {
+        override fun equals(other: Any?): Boolean =
+            other is BackupBytesReady && bytes.contentEquals(other.bytes)
+        override fun hashCode(): Int = bytes.contentHashCode()
+    }
 }

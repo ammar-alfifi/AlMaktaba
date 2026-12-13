@@ -88,7 +88,7 @@ class FolderUseCasesTest {
     fun `the folder is remembered even when it holds nothing the app can read`() = runTest {
         // A user who points at the wrong directory should be able to see which one they picked,
         // rather than have the app silently forget the whole attempt.
-        scanner.contents[treeUri] = mutableListOf(folderEntry("notes.docx", extension = "docx"))
+        scanner.contents[treeUri] = mutableListOf(folderEntry("notes.xyz123", extension = "xyz123"))
 
         val summary = importFolder(treeUri)
 

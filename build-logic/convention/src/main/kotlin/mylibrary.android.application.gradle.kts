@@ -14,3 +14,13 @@ plugins {
 }
 
 extensions.configure<ApplicationExtension> { configureMyLibraryAndroid() }
+
+// See mylibrary.android.library.gradle.kts: unit tests need a JDK 21 runtime for
+// pdfium-android's Java-21 bytecode; shipped bytecode stays at 17.
+tasks.withType<Test>().configureEach {
+    javaLauncher.set(
+        javaToolchains.launcherFor {
+            languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(21))
+        },
+    )
+}

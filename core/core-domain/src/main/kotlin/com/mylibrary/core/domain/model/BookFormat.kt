@@ -49,16 +49,40 @@ enum class BookFormat(
         ),
         displayName = "CBR",
     ),
+    /**
+     * FictionBook 2 (XML ebook format popular in e-ink libraries), including the zipped
+     * `.fb2.zip` container, which the engine sniffs from the bytes rather than the name.
+     */
+    FB2(
+        fileExtension = "fb2",
+        mimeTypes = listOf(
+            "application/x-fictionbook+xml",
+            "application/fb2+xml",
+            "text/fb2",
+        ),
+        displayName = "FB2",
+    ),
+    /** Microsoft Word document, converted to a reflowable chapter stream at import/open. */
+    DOCX(
+        fileExtension = "docx",
+        mimeTypes = listOf(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ),
+        displayName = "DOCX",
+    ),
     ;
 
     /** True when the format has fixed pages of fixed size. */
     val isPaged: Boolean get() = this == PDF || this == CBZ || this == CBR
 
     /** True when the format re-flows to fit the screen and the chosen font size. */
-    val isReflowable: Boolean get() = this == EPUB || this == TXT
+    val isReflowable: Boolean get() = this == EPUB || this == TXT || this == FB2 || this == DOCX
 
     /** True when the format is a container of images rather than of text. */
     val isImageBased: Boolean get() = this == CBZ || this == CBR
+
+    /** True for `.fb2.zip`: the zipped FB2 container, whose extension is not the plain `fb2`. */
+    val isFb2ZipExtension: Boolean get() = this == FB2
 
     companion object {
         /**
@@ -69,6 +93,7 @@ enum class BookFormat(
          */
         fun fromExtension(extension: String?): BookFormat? {
             val normalized = extension?.removePrefix(".")?.lowercase()?.trim().orEmpty()
+            if (normalized == "fb2.zip") return FB2
             return entries.firstOrNull { it.fileExtension == normalized }
         }
 

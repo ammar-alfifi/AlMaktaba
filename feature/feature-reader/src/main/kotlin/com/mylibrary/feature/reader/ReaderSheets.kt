@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -102,6 +103,7 @@ fun ReaderPanelSheet(
                 bookmarks = state.bookmarks,
                 onBookmarkClick = { onIntent(ReaderIntent.JumpTo(it.locator)) },
                 onDelete = { onIntent(ReaderIntent.DeleteBookmark(it)) },
+                onCreateFlashcard = { onIntent(ReaderIntent.CreateFlashcard(it)) },
                 onSave = { onIntent(ReaderIntent.SaveBookmark(it)) },
             )
 
@@ -175,6 +177,7 @@ private fun BookmarksPanel(
     onBookmarkClick: (Bookmark) -> Unit,
     onDelete: (Long) -> Unit,
     onSave: (Bookmark) -> Unit,
+    onCreateFlashcard: (Bookmark) -> Unit = {},
 ) {
     if (bookmarks.isEmpty()) {
         EmptyState(
@@ -214,6 +217,16 @@ private fun BookmarksPanel(
                 },
                 trailingContent = {
                     Row {
+                        // Only a highlight carries text worth quizzing; a bare bookmark with no
+                        // excerpt would make an empty card, so the action waits for text.
+                        if (!bookmark.excerpt.isNullOrBlank()) {
+                            IconButton(onClick = { onCreateFlashcard(bookmark) }) {
+                                Icon(
+                                    imageVector = Icons.Filled.School,
+                                    contentDescription = stringResource(R.string.reader_bookmark_to_flashcard),
+                                )
+                            }
+                        }
                         IconButton(onClick = { editing = bookmark }) {
                             Icon(
                                 imageVector = Icons.Filled.Edit,

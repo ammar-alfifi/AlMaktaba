@@ -33,6 +33,14 @@ internal interface ArchiveSource : AutoCloseable {
      */
     fun readPage(pageIndex: Int): ByteArray
 
+    /**
+     * The bytes of a named non-page entry (e.g. `ComicInfo.xml`), or `null` when absent.
+     *
+     * Defaulted to `null` so containers/test doubles that never carry metadata need not fake it;
+     * the zip and RAR sources override it with a real scan/extraction.
+     */
+    fun readEntryByName(name: String): ByteArray? = null
+
     /** Releases the container and any temporary copy of it. Safe to call more than once. */
     override fun close()
 }

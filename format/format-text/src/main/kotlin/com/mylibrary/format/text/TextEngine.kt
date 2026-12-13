@@ -9,7 +9,9 @@ import com.mylibrary.core.domain.model.BookFormat
 import com.mylibrary.core.domain.model.DocumentMetadata
 import com.mylibrary.format.text.internal.ChapterIndex
 import com.mylibrary.format.text.internal.PlainTextDecoder
+import com.mylibrary.format.text.internal.TextImportFixer
 import com.mylibrary.format.text.internal.sampledCensus
+import java.nio.charset.Charset
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +35,22 @@ import kotlinx.coroutines.withContext
  * Stateless and thread-safe: one instance can be shared, and every [open] returns an independent
  * [PlainTextDocument].
  */
-class TextEngine : DocumentEngine {
+class TextEngine(
+    /**
+     * Per-file manual charset override, keyed by [DocumentSource.id] (the book's URI).
+     *
+     * The stored override lives in Room (`book_meta.charsetOverride`); the data layer supplies
+     * it through this hook because an engine must stay synchronous at open time. The default
+     * (no overrides) keeps every existing construction working.
+     */
+    private val charsetOverrideFor: (sourceId: String) -> Charset? = { null },
+    /**
+     * Optional user text-cleaning chain (Legado-style regex rules, PLAN 1.4), applied at import
+     * after charset repair when the data layer supplies one. `null` (default) keeps the plain
+     * decode; the rules themselves live in `:core:core-domain` and are unit-tested there.
+     */
+    private val textCleanRulesFor: (sourceId: String) -> ((String) -> String)? = { null },
+) : DocumentEngine {
 
     override fun supports(format: BookFormat): Boolean = format == BookFormat.TXT
 
@@ -65,16 +82,20 @@ class TextEngine : DocumentEngine {
 
             try {
                 val decoded = source.openStream().use { stream ->
-                    PlainTextDecoder.decode(stream, source.sizeBytes)
+                    PlainTextDecoder.decode(stream, source.sizeBytes, charsetOverrideFor(source.id))
                 }
+                // Import repairs (mojibake, Arabic-Indic digits) run once here so that chapter
+                // offsets, search and saved positions all describe the repaired text.
+                val repairedText = TextImportFixer.fix(decoded.text)
+                    .let { text -> textCleanRulesFor(source.id)?.invoke(text) ?: text }
 
                 // Blank is as empty as empty: a file of nothing but line breaks has no chapter to
                 // show, and reporting it as a one-chapter book would open the reader on a white page.
-                if (decoded.text.isBlank() || decoded.isUndecodable) {
+                if (repairedText.isBlank() || decoded.isUndecodable) {
                     return@withContext AppResult.Failure(AppError.EmptyDocument)
                 }
 
-                val chapters = ChapterIndex.of(decoded.text)
+                val chapters = ChapterIndex.of(repairedText)
                 if (chapters.count == 0) {
                     return@withContext AppResult.Failure(AppError.EmptyDocument)
                 }
@@ -85,10 +106,10 @@ class TextEngine : DocumentEngine {
                         // anything that could be parsed out of the first line of the text, and the
                         // caller already falls back to it. The language is inferred from the script
                         // the text is written in, which is the reader's cue for a default direction.
-                        metadata = DocumentMetadata(language = sampledCensus(decoded.text).languageTag),
+                        metadata = DocumentMetadata(language = sampledCensus(repairedText).languageTag),
                         charsetName = decoded.charset.name(),
                         chapters = chapters,
-                        text = decoded.text,
+                        text = repairedText,
                     ),
                 )
             } catch (cancellation: CancellationException) {

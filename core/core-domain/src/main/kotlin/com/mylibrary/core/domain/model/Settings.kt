@@ -388,6 +388,24 @@ data class ReaderSettings(
      * read dialogue would rather have.
      */
     val bubbleZoom: Boolean = true,
+
+    /**
+     * Whether the reading surface warms toward amber as the day ends (Auto Warmth, PLAN 1.7).
+     *
+     * Driven by the clock (and an ambient-light reading where available) — no permission is
+     * involved, so the core app can offer it without compromising the zero-permission promise.
+     * Off by default because warmth is a taste: [readerPaper] already covers static warmth.
+     */
+    val autoWarmth: Boolean = false,
+
+    /**
+     * Whether the experimental AGSL/RuntimeShader page-turn is attempted on API 33+.
+     *
+     * The Canvas curl is the shipped path everywhere; this flag only *attempts* the shader path
+     * where the platform supports it, and any failure falls back to Canvas. Off by default until
+     * it earns its keep on a real device (PLAN Phase 4.5).
+     */
+    val experimentalShaderPageTurn: Boolean = false,
 ) {
     /**
      * The app's *own* settings back at their defaults, and nothing else.

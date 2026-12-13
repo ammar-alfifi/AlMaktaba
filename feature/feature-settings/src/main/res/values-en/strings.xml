@@ -57,4 +57,13 @@
     <string name="settings_color_preview_button">Button</string>
     <string name="settings_color_preview_chip">Chip</string>
     <string name="settings_color_preview_switch">Switch</string>
+    <!-- Backup / restore (PLAN 1.1) -->
+    <string name="settings_backup_section">Backup &amp; restore</string>
+    <string name="settings_backup_export">Export backup</string>
+    <string name="settings_backup_export_summary">One ZIP file with your books, positions, bookmarks, statistics and settings.</string>
+    <string name="settings_backup_import">Import backup</string>
+    <string name="settings_backup_import_summary">Merges the backup into your current library, re-linked to the same files on this device.</string>
+    <string name="settings_backup_export_done">Backup exported successfully.</string>
+    <string name="settings_backup_import_done">Backup imported successfully.</string>
+    <string name="settings_backup_failed">That did not work. Make sure the file is a valid library backup.</string>
 </resources>

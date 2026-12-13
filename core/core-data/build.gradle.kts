@@ -26,6 +26,7 @@ dependencies {
     implementation(project(":format:format-epub"))
     implementation(project(":format:format-text"))
     implementation(project(":format:format-archive"))
+    implementation(project(":format:format-fb2"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)

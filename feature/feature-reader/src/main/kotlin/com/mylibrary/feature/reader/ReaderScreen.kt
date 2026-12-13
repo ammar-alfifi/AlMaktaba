@@ -191,7 +191,7 @@ fun ReaderScreen(
                 // The paper is applied inside the direction and outside the `when`, so every
                 // presentation gets it — including the seam between two volumes — while the toolbar,
                 // the progress bar and the sheets above stay on the app's own theme.
-                ReaderPaperSurface(state.settings.readerPaper) {
+                ReaderPaperSurface(state.settings.readerPaper, autoWarmth = state.settings.autoWarmth) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -429,6 +429,7 @@ private fun readerMessageText(message: ReaderMessage): String = stringResource(
         ReaderMessage.BookmarkRemoved -> R.string.reader_bookmark_removed
         is ReaderMessage.BookmarkDeleted -> R.string.reader_bookmark_deleted
         ReaderMessage.BookmarkSaved -> R.string.reader_bookmark_saved
+        ReaderMessage.FlashcardCreated -> R.string.reader_bookmark_flashcard_created
         ReaderMessage.NoSearchResults -> R.string.reader_no_results
         ReaderMessage.SearchUnavailable -> R.string.reader_search_unavailable
         ReaderMessage.ReadAloudUnavailable -> R.string.reader_read_aloud_unavailable

@@ -26,3 +26,13 @@ extensions.configure<KotlinJvmProjectExtension> {
 }
 
 addCatalogDependencies("implementation", "kotlinx-coroutines-core")
+
+// Pure-JVM tests also run on JDK 21 for consistency (see the Android library plugin);
+// their bytecode target remains 17 above.
+tasks.withType<Test>().configureEach {
+    javaLauncher.set(
+        javaToolchains.launcherFor {
+            languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(21))
+        },
+    )
+}

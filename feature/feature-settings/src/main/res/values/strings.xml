@@ -61,4 +61,13 @@
     <string name="settings_color_preview_button">زر</string>
     <string name="settings_color_preview_chip">وسم</string>
     <string name="settings_color_preview_switch">مفتاح</string>
+    <!-- Backup / restore (PLAN 1.1) -->
+    <string name="settings_backup_section">النسخ الاحتياطي والاستعادة</string>
+    <string name="settings_backup_export">تصدير نسخة احتياطية</string>
+    <string name="settings_backup_export_summary">ملف واحد (ZIP) يضم الكتب ومواضع القراءة والإشارات والإحصاءات والإعدادات.</string>
+    <string name="settings_backup_import">استيراد نسخة احتياطية</string>
+    <string name="settings_backup_import_summary">تُدمج النسخة في مكتبتك الحالية وتُربط بالملفات نفسها على هذا الجهاز.</string>
+    <string name="settings_backup_export_done">تم تصدير النسخة الاحتياطية بنجاح.</string>
+    <string name="settings_backup_import_done">تم استيراد النسخة الاحتياطية بنجاح.</string>
+    <string name="settings_backup_failed">تعذّرت العملية. تأكد أن الملف نسخة احتياطية صالحة من المكتبة.</string>
 </resources>

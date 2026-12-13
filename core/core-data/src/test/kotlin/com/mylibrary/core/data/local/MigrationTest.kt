@@ -63,7 +63,7 @@ class MigrationTest {
 
         // Opening is the assertion: Room runs the migration and then validates the schema.
         val bookDao = database.bookDao()
-        assertEquals("the upgrade is recorded", 3, database.openHelper.readableDatabase.version)
+        assertEquals("the upgrade is recorded", 4, database.openHelper.readableDatabase.version)
 
         val books = bookDao.getById(1L)
         assertNotNull("a book survives the upgrade", books)
@@ -171,12 +171,12 @@ class MigrationTest {
         dao.markIndexed(IndexedBookEntity(bookId = 1L, indexedAt = 1L))
 
         assertEquals("the book is marked as indexed", setOf(1L), dao.indexedBookIds().toSet())
-        assertEquals("its text is searchable", 1, dao.searchChunks("%بالعالم%", 10).size)
+        assertEquals("its text is searchable", 1, dao.searchChunks("%بالعالم%", "%بالعالم%", 10).size)
 
         // The index is a child of the book, so deleting the book takes it with it.
         database.bookDao().deleteByIds(listOf(1L))
 
-        assertEquals("no chunks survive the book", 0, dao.searchChunks("%بالعالم%", 10).size)
+        assertEquals("no chunks survive the book", 0, dao.searchChunks("%بالعالم%", "%بالعالم%", 10).size)
         assertEquals("and it is no longer marked indexed", emptyList<Long>(), dao.indexedBookIds())
 
         database.close()

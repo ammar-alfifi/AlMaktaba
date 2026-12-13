@@ -175,11 +175,25 @@ def query(package: str, sql: str) -> str:
     return sh(f'sqlite3 {DB_PATH.format(package=package)} "{sql}"')
 
 
+_root_retried = False
+
+
 def book_count(package: str) -> int:
+    global _root_retried
     out = query(package, "select count(*) from books;").strip()
     try:
         return int(out.splitlines()[-1])
     except (ValueError, IndexError):
+        # The benchmark build is not debuggable, so the shell user cannot read its database
+        # and sqlite3 fails quietly (this bit the emulator seeding in Oct 2026: the import had
+        # succeeded, the count stayed -1, and the script timed out). `adb root` works on
+        # emulators and userdebug builds; on a production device it is simply refused and the
+        # -1 stands, which the caller already treats as "unknown yet".
+        if not _root_retried:
+            _root_retried = True
+            sh("root")
+            time.sleep(3)
+            return book_count(package)
         return -1
 
 

@@ -19,3 +19,15 @@ plugins {
 }
 
 extensions.configure<LibraryExtension> { configureMyLibraryAndroid() }
+
+// Unit tests run on a JDK 21 launcher even though bytecode stays at 17: pdfium-android ships
+// Java-21-bytecode classes (class file 65), which a JDK 17 test JVM cannot load
+// (UnsupportedClassVersionError in :format:format-pdf's mapping tests — PLAN Phase 0's JDK
+// contradiction). The launcher falls back to toolchain auto-download in CI-less environments.
+tasks.withType<Test>().configureEach {
+    javaLauncher.set(
+        javaToolchains.launcherFor {
+            languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(21))
+        },
+    )
+}

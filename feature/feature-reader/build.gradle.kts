@@ -17,4 +17,5 @@ dependencies {
     // `parseChapterHtml` and the pagination packer are pure functions over strings and lists, so
     // they are covered by plain JVM tests rather than on a device.
     testImplementation(libs.junit)
+    testImplementation(libs.truth)
 }

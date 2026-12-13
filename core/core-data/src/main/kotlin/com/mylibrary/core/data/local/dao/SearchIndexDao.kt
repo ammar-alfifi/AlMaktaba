@@ -42,6 +42,13 @@ interface SearchIndexDao {
      * guard, not a result cap: a one-letter query can match most of the library, and the rows carry
      * their full text. The repository groups and trims to a per-book limit afterwards.
      */
-    @Query("SELECT * FROM search_index WHERE text LIKE :pattern ESCAPE '\\' LIMIT :limit")
-    suspend fun searchChunks(pattern: String, limit: Int): List<SearchIndexEntity>
+    @Query(
+        "SELECT * FROM search_index WHERE text LIKE :pattern ESCAPE '\\' " +
+            "OR textNormalized LIKE :normalizedPattern ESCAPE '\\' LIMIT :limit",
+    )
+    suspend fun searchChunks(
+        pattern: String,
+        normalizedPattern: String,
+        limit: Int,
+    ): List<SearchIndexEntity>
 }

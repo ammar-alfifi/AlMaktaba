@@ -15,4 +15,8 @@
     <!-- Launcher shortcut -->
     <string name="shortcut_search_short">Search</string>
     <string name="shortcut_search_long">Search your library</string>
+    <!-- Continue-reading widget -->
+    <string name="widget_description">Continue reading where you left off</string>
+    <string name="widget_empty">No book in progress yet</string>
+    <string name="widget_open_library">Open the library</string>
 </resources>

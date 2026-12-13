@@ -119,4 +119,6 @@
     <!-- The page between two books of the same device folder -->
     <string name="reader_seam_finished">تم الانتهاء من:</string>
     <string name="reader_seam_next">التالي:</string>
+    <string name="reader_bookmark_flashcard_created">تم إنشاء بطاقة مراجعة من الإشارة.</string>
+    <string name="reader_bookmark_to_flashcard">حوّل إلى بطاقة</string>
 </resources>

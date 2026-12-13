@@ -44,6 +44,18 @@ data class BookEntity(
     val lastOpenedAt: Long? = null,
 
     /**
+     * Normalised/stemmed title for Arabic-aware search (PLAN Phase 1.3): diacritics and tatweel
+     * removed, ة→ه, hamza forms folded, light-stemmed. Search matches this column *or* the raw
+     * title, so exact queries still work. `''` for rows written before v4 until re-imported.
+     */
+    @ColumnInfo(defaultValue = "''")
+    val titleNormalized: String = "",
+
+    /** Normalised author, same treatment and default as [titleNormalized]. */
+    @ColumnInfo(defaultValue = "''")
+    val authorNormalized: String = "",
+
+    /**
      * The device folder this book was imported from.
      *
      * No foreign key, deliberately — see `Migrations.kt` for the upgrade that would have deleted

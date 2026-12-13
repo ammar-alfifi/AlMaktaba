@@ -23,12 +23,15 @@ class LibraryRepositoryImpl @Inject constructor(
 
     override fun observeBooks(sort: LibrarySort, query: String): Flow<List<Book>> {
         val pattern = query.toLikePattern()
+        val normalizedPattern = com.mylibrary.core.common.ArabicText
+            .normalizeForSearch(query)
+            .toLikePattern()
         val rows = when (sort) {
-            LibrarySort.RECENTLY_READ -> bookDao.observeRecentlyRead(pattern)
-            LibrarySort.RECENTLY_ADDED -> bookDao.observeRecentlyAdded(pattern)
-            LibrarySort.TITLE_ASC -> bookDao.observeTitleAscending(pattern)
-            LibrarySort.TITLE_DESC -> bookDao.observeTitleDescending(pattern)
-            LibrarySort.AUTHOR -> bookDao.observeByAuthor(pattern)
+            LibrarySort.RECENTLY_READ -> bookDao.observeRecentlyRead(pattern, normalizedPattern)
+            LibrarySort.RECENTLY_ADDED -> bookDao.observeRecentlyAdded(pattern, normalizedPattern)
+            LibrarySort.TITLE_ASC -> bookDao.observeTitleAscending(pattern, normalizedPattern)
+            LibrarySort.TITLE_DESC -> bookDao.observeTitleDescending(pattern, normalizedPattern)
+            LibrarySort.AUTHOR -> bookDao.observeByAuthor(pattern, normalizedPattern)
         }
         // Mapping runs on the IO dispatcher so that a large library's row-to-model conversion never
         // lands on the main thread when the Flow is collected there.

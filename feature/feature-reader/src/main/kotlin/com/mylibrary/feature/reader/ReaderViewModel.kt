@@ -14,6 +14,8 @@ import com.mylibrary.core.domain.engine.OpenDocument
 import com.mylibrary.core.domain.engine.PagedDocument
 import com.mylibrary.core.domain.engine.ReflowableDocument
 import com.mylibrary.core.domain.model.Book
+import com.mylibrary.core.domain.model.BookFormat
+import com.mylibrary.core.domain.model.ReaderSettings
 import com.mylibrary.core.domain.model.Chapter
 import com.mylibrary.core.domain.model.PageRenderRequest
 import com.mylibrary.core.domain.model.PageSize
@@ -21,6 +23,11 @@ import com.mylibrary.core.domain.model.ReadingLocator
 import com.mylibrary.core.domain.repository.BookmarkRepository
 import com.mylibrary.core.domain.repository.DocumentRepository
 import com.mylibrary.core.domain.repository.LibraryRepository
+import com.mylibrary.core.domain.knowledge.Flashcard
+import com.mylibrary.core.domain.model.UniversalLocator
+import com.mylibrary.core.domain.repository.FlashcardRepository
+import com.mylibrary.core.domain.repository.ReaderProfileRepository
+import com.mylibrary.core.domain.repository.ReadingSessionRepository
 import com.mylibrary.core.domain.usecase.DeleteBookmarkUseCase
 import com.mylibrary.core.domain.usecase.ObserveFolderSequenceUseCase
 import com.mylibrary.core.domain.usecase.ObserveSettingsUseCase
@@ -39,6 +46,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -110,6 +119,9 @@ class ReaderViewModel @Inject constructor(
     private val toggleBookmark: ToggleBookmarkUseCase,
     private val deleteBookmark: DeleteBookmarkUseCase,
     private val progressCalculator: ReadingProgressUseCase,
+    private val readerProfileRepository: ReaderProfileRepository,
+    private val readingSessionRepository: ReadingSessionRepository,
+    private val flashcardRepository: FlashcardRepository,
     private val observeSettings: ObserveSettingsUseCase,
     private val updateSettings: UpdateSettingsUseCase,
     private val searchInDocument: SearchInDocumentUseCase,
@@ -131,6 +143,20 @@ class ReaderViewModel @Inject constructor(
      * than read a value captured when the screen was created.
      */
     private val currentBookId = MutableStateFlow(initialBookId)
+
+    /** The open book's format, for the profile scope lookup; `null` until the first book loads. */
+    private val currentBookFormat = MutableStateFlow<BookFormat?>(null)
+
+    /** Raw store settings before per-book/format profile overrides are applied. */
+    private val baseSettings = MutableStateFlow(ReaderSettings.Default)
+
+    /** The reading sitting in progress, if any (see [beginSession]). */
+    private var activeSessionId: Long? = null
+    private var sessionStartUnit: Int = 0
+    private var sessionStartFraction: Float = 0f
+
+    /** True between the first begin and the restored position landing (see [openDocument]). */
+    private var sessionAwaitingBaseline: Boolean = false
 
     /**
      * A place to open at, when the caller named one — a search hit, a bookmark tap.
@@ -210,8 +236,59 @@ class ReaderViewModel @Inject constructor(
      * same name in one class is how a call silently resolves to the wrong one.
      */
     private fun collectSettings() {
+        // Two-stage: the store's settings into baseSettings, then the *effective* settings
+        // (base + the book/format profile override, when one exists) into state. Keeping the
+        // base separate is what stops a profile write from being overwritten by the next
+        // store emission, and vice versa.
         launch {
-            observeSettings().collect { settings -> setState { copy(settings = settings) } }
+            observeSettings().collect { settings -> baseSettings.value = settings }
+        }
+        launch {
+            val profiles = combine(currentBookId, currentBookFormat) { id, format -> id to format }
+                .flatMapLatest { (id, format) ->
+                    if (format == null) flowOf(null)
+                    else readerProfileRepository.observeEffectiveProfile(id, format)
+                }
+            combine(baseSettings, profiles) { settings, profile ->
+                profile?.applyTo(settings) ?: settings
+            }.collect { effective -> setState { copy(settings = effective) } }
+        }
+    }
+
+    /**
+     * Opens a reading session for [bookId] (PLAN 1.9); the previous one is ended by the caller.
+     *
+     * The start markers are captured *synchronously* from the arrival locator: by the time the
+     * insert returns, the state may already describe the new book at a later unit, which would
+     * under-count the sitting.
+     */
+    private fun beginSession(
+        bookId: Long,
+        startUnit: Int,
+        startFraction: Float,
+        awaitBaseline: Boolean = false,
+    ) {
+        sessionStartUnit = startUnit
+        sessionStartFraction = startFraction
+        sessionAwaitingBaseline = awaitBaseline
+        launch {
+            activeSessionId = readingSessionRepository.beginSession(bookId, System.currentTimeMillis())
+        }
+    }
+
+    /** Closes the open session with what was covered since it began. */
+    private fun endSession() {
+        val sessionId = activeSessionId ?: return
+        activeSessionId = null
+        val units = (currentState.currentUnit - sessionStartUnit).coerceAtLeast(0)
+        val fraction = (currentState.progress - sessionStartFraction).coerceAtLeast(0f)
+        launch {
+            readingSessionRepository.endSession(
+                sessionId = sessionId,
+                endedAtEpochMs = System.currentTimeMillis(),
+                unitsRead = units,
+                fractionRead = fraction,
+            )
         }
     }
 
@@ -227,7 +304,10 @@ class ReaderViewModel @Inject constructor(
                 }
                 return@launch
             }
+            currentBookFormat.value = book.format
             setState { copy(book = book, isRtlContent = book.language?.startsWith("ar") == true) }
+            // Baseline (the restored position) is only known once the document opens.
+            beginSession(book.id, startUnit = 0, startFraction = 0f, awaitBaseline = true)
             openDocument(password = null)
         }
     }
@@ -281,6 +361,12 @@ class ReaderViewModel @Inject constructor(
                         isRtlContent = opened.metadata.language?.startsWith("ar")
                             ?: currentState.isRtlContent,
                     )
+                }
+                if (sessionAwaitingBaseline) {
+                    sessionAwaitingBaseline = false
+                    sessionStartUnit = restored
+                    val total = unitCountOf(opened).coerceAtLeast(1)
+                    sessionStartFraction = restored.toFloat() / total
                 }
                 refreshPositionLabel()
                 saveCurrentProgress()
@@ -561,6 +647,27 @@ class ReaderViewModel @Inject constructor(
                 bookmarkRepository.addBookmark(intent.bookmark)
             }
 
+            is ReaderIntent.CreateFlashcard -> launch {
+                val bookmark = intent.bookmark
+                val text = bookmark.excerpt?.trim().orEmpty()
+                if (text.isNotEmpty()) {
+                    flashcardRepository.addCard(
+                        Flashcard(
+                            bookId = bookmark.bookId,
+                            locator = UniversalLocator.fromReadingLocator(
+                                bookId = bookmark.bookId,
+                                locator = bookmark.locator,
+                                paragraphText = text,
+                            ),
+                            front = text,
+                            back = bookmark.note?.trim()?.takeIf { it.isNotEmpty() } ?: text,
+                            createdAtEpochMs = System.currentTimeMillis(),
+                        ),
+                    )
+                    sendEffect(ReaderEffect.ShowMessage(ReaderMessage.FlashcardCreated))
+                }
+            }
+
             is ReaderIntent.SaveBookmark -> launch {
                 bookmarkRepository.updateBookmark(intent.bookmark)
                 sendEffect(ReaderEffect.ShowMessage(ReaderMessage.BookmarkSaved))
@@ -803,6 +910,19 @@ class ReaderViewModel @Inject constructor(
     private fun enterBook(bookId: Long, locator: ReadingLocator) {
         if (bookId == currentBookId.value) return
         val segment = segments[bookId] ?: return
+        // Session boundary: the sitting with the previous volume ends, a new one begins.
+        endSession()
+        currentBookFormat.value = segment.book.format
+        val arrivalUnit = when (locator) {
+            is ReadingLocator.Paged -> locator.pageIndex
+            is ReadingLocator.Reflowable -> locator.chapterIndex
+        }
+        val arrivalTotal = unitCountOf(segment.document).coerceAtLeast(1)
+        beginSession(
+            bookId = bookId,
+            startUnit = arrivalUnit,
+            startFraction = arrivalUnit.toFloat() / arrivalTotal,
+        )
         val opened = segment.document
         val arrivingFromNext = currentState.nextSegment?.book?.id == bookId
 
@@ -1253,6 +1373,20 @@ class ReaderViewModel @Inject constructor(
         // cannot suspend. A detached write to the IO dispatcher is the correct trade: the process
         // is not going to reuse these handles, and blocking the main thread here would be worse.
         CoroutineScope(dispatchers.io).launch { open.forEach { it.close() } }
+        // End the reading session on the detached scope too: viewModelScope is already going away.
+        activeSessionId?.let { sessionId ->
+            val units = (currentState.currentUnit - sessionStartUnit).coerceAtLeast(0)
+            val fraction = (currentState.progress - sessionStartFraction).coerceAtLeast(0f)
+            activeSessionId = null
+            CoroutineScope(dispatchers.io).launch {
+                readingSessionRepository.endSession(
+                    sessionId = sessionId,
+                    endedAtEpochMs = System.currentTimeMillis(),
+                    unitsRead = units,
+                    fractionRead = fraction,
+                )
+            }
+        }
         super.onCleared()
     }
 

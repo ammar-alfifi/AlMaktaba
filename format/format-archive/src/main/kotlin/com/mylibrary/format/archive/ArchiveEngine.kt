@@ -93,7 +93,7 @@ class ArchiveEngine(
                             format = container,
                             archive = archive,
                             ioDispatcher = ioDispatcher,
-                            metadata = DocumentMetadata(title = fileStem(source.displayName)),
+                            metadata = comicMetadata(archive, source.displayName),
                         )
                     )
                 }
@@ -105,6 +105,29 @@ class ArchiveEngine(
                 AppResult.Failure(mapOpenFailure(error, password))
             }
         }
+
+    /**
+     * Metadata for the archive: ComicInfo.xml when the archive carries one (declared, trusted),
+     * otherwise the file stem as a title — the previous behaviour.
+     *
+     * Reading ComicInfo is best-effort: a malformed entry must never stop a readable comic from
+     * opening, so every failure inside [ComicInfoParser.parse] degrades to the file-name title.
+     */
+    private fun comicMetadata(archive: ArchiveSource, displayName: String): DocumentMetadata {
+        val comicInfo = runCatching {
+            archive.readEntryByName("ComicInfo.xml")?.let(ComicInfoParser::parse)
+        }.getOrNull()
+        if (comicInfo == null) return DocumentMetadata(title = fileStem(displayName))
+        return DocumentMetadata(
+            title = comicInfo.displayTitle ?: fileStem(displayName),
+            author = comicInfo.writers.joinToString(", ").ifEmpty { null },
+            language = comicInfo.languageIso?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() },
+            publisher = comicInfo.publisher ?: comicInfo.imprint,
+            description = comicInfo.summary
+                ?: comicInfo.genre.joinToString(", ").ifEmpty { null },
+            identifier = comicInfo.gtin,
+        )
+    }
 
     /**
      * The format of the *bytes*, which may contradict [DocumentSource.format].

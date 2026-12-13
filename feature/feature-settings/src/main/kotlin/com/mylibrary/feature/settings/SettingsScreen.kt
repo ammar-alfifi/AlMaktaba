@@ -32,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -40,12 +42,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mylibrary.core.domain.model.AppLanguage
 import com.mylibrary.core.domain.model.BookFormat
 import com.mylibrary.core.domain.model.ColorSource
+import com.mylibrary.core.domain.backup.BackupPayload
 import com.mylibrary.core.domain.model.ReaderSettings
 import com.mylibrary.core.ui.component.ChoiceRow
 import com.mylibrary.core.ui.component.FeatureScaffold
 import com.mylibrary.core.ui.component.SectionHeader
 import com.mylibrary.core.ui.mvi.ObserveEffects
 import com.mylibrary.core.ui.theme.Spacing
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.mylibrary.core.ui.R as CoreUiR
 
@@ -73,12 +77,50 @@ fun SettingsRoute(
     // snackbar disappears with the screen instead of outliving it.
     val scope = rememberCoroutineScope()
 
+    // Backup export: the ViewModel builds the ZIP (effect), the user picks the destination
+    // here, and the bytes are written on IO. The pending bytes live in the route (not state):
+    // they are consumed exactly once by the picker callback.
+    var pendingExportBytes by remember { mutableStateOf<ByteArray?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip"),
+    ) { uri ->
+        val bytes = pendingExportBytes
+        pendingExportBytes = null
+        if (uri != null && bytes != null) {
+            scope.launch(Dispatchers.IO) {
+                val success = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                        ?: error("no output stream")
+                }.isSuccess
+                viewModel.onIntent(SettingsIntent.BackupExportFinished(success))
+            }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val bytes = runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                }.getOrNull()
+                // An unreadable pick still goes through the ViewModel so the failure message
+                // comes from the same place as every other backup result.
+                viewModel.onIntent(SettingsIntent.ImportBackupBytes(bytes ?: ByteArray(0)))
+            }
+        }
+    }
+
     // The effect carries a resource id, and the string is resolved here rather than inside the
     // ViewModel so that changing the in-app language re-words the message without a new effect.
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
             is SettingsEffect.ShowMessage -> scope.launch {
                 snackbarHostState.showSnackbar(context.getString(effect.messageResId))
+            }
+            is SettingsEffect.BackupBytesReady -> {
+                pendingExportBytes = effect.bytes
+                exportLauncher.launch(BackupPayload.SUGGESTED_FILE_NAME)
             }
         }
     }
@@ -88,6 +130,10 @@ fun SettingsRoute(
         onIntent = viewModel::onIntent,
         onOpenColorSetup = onOpenColorSetup,
         snackbarHostState = snackbarHostState,
+        onExportBackup = { viewModel.onIntent(SettingsIntent.ExportBackupRequested) },
+        onImportBackup = {
+            importLauncher.launch(arrayOf("application/zip", "application/json", "application/octet-stream"))
+        },
         modifier = modifier,
     )
 }
@@ -145,6 +191,8 @@ private fun SettingsContent(
     onOpenColorSetup: () -> Unit,
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier,
+    onExportBackup: () -> Unit = {},
+    onImportBackup: () -> Unit = {},
 ) {
     // Which dialog is open is deliberately *not* part of `SettingsUiState`: it is not a preference,
     // it must not outlive the screen, and keeping it out means the state stays a faithful snapshot
@@ -170,6 +218,7 @@ private fun SettingsContent(
         ) {
             item { AppearanceSection(state.settings, onOpenColorSetup) }
             item { LanguageSection(state.settings, onIntent) }
+            item { BackupSection(onExport = onExportBackup, onImport = onImportBackup) }
             item { AboutSection(state.appVersionName) }
             item { ResetSection(onClick = { confirmingReset = true }) }
         }
@@ -282,6 +331,31 @@ private fun AboutSection(appVersionName: String) {
 }
 
 /** The one destructive action on the screen, so it sits apart from every section and asks twice. */
+/**
+ * Full-library backup/restore (PLAN 1.1): export one ZIP through SAF, import-merge one back.
+ * The file IO itself lives in the route's launchers; this section only reports the taps.
+ */
+@Composable
+private fun BackupSection(onExport: () -> Unit, onImport: () -> Unit) {
+    SettingsSection(title = stringResource(R.string.settings_backup_section)) {
+        ListItem(
+            headlineContent = { Text(text = stringResource(R.string.settings_backup_export)) },
+            supportingContent = {
+                Text(text = stringResource(R.string.settings_backup_export_summary))
+            },
+            modifier = Modifier.clickable(onClick = onExport),
+        )
+        SectionDivider()
+        ListItem(
+            headlineContent = { Text(text = stringResource(R.string.settings_backup_import)) },
+            supportingContent = {
+                Text(text = stringResource(R.string.settings_backup_import_summary))
+            },
+            modifier = Modifier.clickable(onClick = onImport),
+        )
+    }
+}
+
 @Composable
 private fun ResetSection(onClick: () -> Unit) {
     Column {

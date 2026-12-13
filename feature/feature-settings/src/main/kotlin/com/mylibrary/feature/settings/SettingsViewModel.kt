@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import com.mylibrary.core.domain.model.ReaderSettings
+import com.mylibrary.core.domain.usecase.ExportBackupUseCase
+import com.mylibrary.core.domain.usecase.ImportBackupUseCase
 import com.mylibrary.core.domain.usecase.ObserveSettingsUseCase
 import com.mylibrary.core.domain.usecase.UpdateSettingsUseCase
 import com.mylibrary.core.ui.mvi.MviViewModel
@@ -34,10 +36,14 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     observeSettings: ObserveSettingsUseCase,
     private val updateSettings: UpdateSettingsUseCase,
+    private val exportBackup: ExportBackupUseCase,
+    private val importBackup: ImportBackupUseCase,
     @ApplicationContext context: Context,
 ) : MviViewModel<SettingsUiState, SettingsIntent, SettingsEffect>(
     SettingsUiState(appVersionName = context.appVersionName()),
 ) {
+
+    private val appVersionName: String = context.appVersionName()
 
     init {
         launch {
@@ -48,6 +54,44 @@ class SettingsViewModel @Inject constructor(
     }
 
     override fun onIntent(intent: SettingsIntent) {
+        // Backup intents change no setting: they must not round-trip the store (which would
+        // also re-emit the unchanged settings over the optimistic state for nothing).
+        when (intent) {
+            SettingsIntent.ExportBackupRequested -> {
+                launch {
+                    runCatching { exportBackup(appVersionName) }
+                        .onSuccess { bytes -> sendEffect(SettingsEffect.BackupBytesReady(bytes)) }
+                        .onFailure {
+                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_failed))
+                        }
+                }
+                return
+            }
+            is SettingsIntent.BackupExportFinished -> {
+                launch {
+                    sendEffect(
+                        SettingsEffect.ShowMessage(
+                            if (intent.success) R.string.settings_backup_export_done
+                            else R.string.settings_backup_failed,
+                        ),
+                    )
+                }
+                return
+            }
+            is SettingsIntent.ImportBackupBytes -> {
+                launch {
+                    runCatching { importBackup(intent.bytes) }
+                        .onSuccess {
+                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_import_done))
+                        }
+                        .onFailure {
+                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_failed))
+                        }
+                }
+                return
+            }
+            else -> Unit
+        }
         // The store echoes a change back within milliseconds, but a switch that waited for that round
         // trip would freeze mid-animation, so the intent is applied to the state immediately and
         // persistence follows. The optimistic value and the persisted value are computed from the
@@ -76,6 +120,11 @@ internal fun ReaderSettings.updatedBy(intent: SettingsIntent): ReaderSettings = 
     SettingsIntent.SetupCompleted -> copy(setupComplete = true)
     is SettingsIntent.LanguageChanged -> copy(language = intent.language)
     SettingsIntent.ResetToDefaults -> resetInterfaceDefaults()
+    // Backup intents are actions, not settings changes; the optimistic state stays as-is.
+    SettingsIntent.ExportBackupRequested,
+    is SettingsIntent.BackupExportFinished,
+    is SettingsIntent.ImportBackupBytes,
+    -> this
 }
 
 /**
@@ -93,6 +142,11 @@ internal suspend fun UpdateSettingsUseCase.persist(intent: SettingsIntent): Unit
     SettingsIntent.SetupCompleted -> setSetupComplete(true)
     is SettingsIntent.LanguageChanged -> setLanguage(intent.language)
     SettingsIntent.ResetToDefaults -> resetToDefaults()
+    // Backup intents are actions handled by the ViewModel before this is ever called; they
+    // persist nothing. Listed so the when stays exhaustive over the sealed intents.
+    SettingsIntent.ExportBackupRequested -> Unit
+    is SettingsIntent.BackupExportFinished -> Unit
+    is SettingsIntent.ImportBackupBytes -> Unit
 }
 
 /**

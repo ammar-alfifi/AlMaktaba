@@ -51,6 +51,20 @@ internal class ZipArchiveSource private constructor(
         throw PageReadException("Entry '$wanted' is missing from the archive")
     }
 
+    override fun readEntryByName(name: String): ByteArray? {
+        val zip = ZipInputStream(BufferedInputStream(documentSource.openStream()))
+        zip.use { stream ->
+            var entry = stream.nextEntry
+            while (entry != null) {
+                if (!entry.isDirectory && entry.name.equals(name, ignoreCase = true)) {
+                    return readEntryBytes(stream, ComicInfoParser.MAX_BYTES)
+                }
+                entry = stream.nextEntry
+            }
+        }
+        return null
+    }
+
     override fun close() {
         // Nothing is held open between calls: every read opens and closes its own stream, which is
         // also what makes concurrent page renders safe without a lock.

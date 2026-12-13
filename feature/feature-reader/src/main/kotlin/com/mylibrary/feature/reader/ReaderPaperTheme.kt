@@ -4,6 +4,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.mylibrary.core.domain.model.ReaderPaper
+import com.mylibrary.core.ui.theme.AutoWarmth
+import java.util.Calendar
 
 /**
  * Repaints the reading surface for a paper that is not the app's.
@@ -18,14 +20,31 @@ import com.mylibrary.core.domain.model.ReaderPaper
  * reader who never opens this control.
  */
 @Composable
-internal fun ReaderPaperSurface(paper: ReaderPaper, content: @Composable () -> Unit) {
-    if (paper == ReaderPaper.DEFAULT) {
+internal fun ReaderPaperSurface(
+    paper: ReaderPaper,
+    autoWarmth: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val base = MaterialTheme.colorScheme
+    val warmth = if (autoWarmth) currentWarmth() else 0f
+    if (paper == ReaderPaper.DEFAULT && warmth == 0f) {
         content()
         return
     }
 
-    val base = MaterialTheme.colorScheme
-    val tint = paper.tint()
+    val tint = if (paper == ReaderPaper.DEFAULT) {
+        PaperTint(
+            background = base.background,
+            onBackground = base.onBackground,
+            surfaceVariant = base.surfaceVariant,
+            onSurfaceVariant = base.onSurfaceVariant,
+            surfaceContainer = base.surfaceContainer,
+            surfaceContainerHigh = base.surfaceContainerHigh,
+            outlineVariant = base.outlineVariant,
+        )
+    } else {
+        paper.tint()
+    }.warmed(warmth)
     MaterialTheme(
         colorScheme = base.copy(
             background = tint.background,
@@ -41,6 +60,21 @@ internal fun ReaderPaperSurface(paper: ReaderPaper, content: @Composable () -> U
         content = content,
     )
 }
+
+/** Clock-driven warmth (0 neutral .. 1 full evening amber); no permission, no sensor needed. */
+private fun currentWarmth(): Float {
+    val now = Calendar.getInstance()
+    val hour = now.get(Calendar.HOUR_OF_DAY) + now.get(Calendar.MINUTE) / 60f
+    return AutoWarmth.warmthForHour(hour)
+}
+
+private fun PaperTint.warmed(warmth: Float): PaperTint = if (warmth == 0f) this else copy(
+    background = AutoWarmth.blendWarmth(background, warmth),
+    surfaceVariant = AutoWarmth.blendWarmth(surfaceVariant, warmth),
+    surfaceContainer = AutoWarmth.blendWarmth(surfaceContainer, warmth),
+    surfaceContainerHigh = AutoWarmth.blendWarmth(surfaceContainerHigh, warmth),
+    outlineVariant = AutoWarmth.blendWarmth(outlineVariant, warmth),
+)
 
 /** The colours one paper paints with. */
 private data class PaperTint(

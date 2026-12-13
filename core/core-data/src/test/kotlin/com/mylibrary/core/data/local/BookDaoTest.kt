@@ -92,7 +92,7 @@ class BookDaoTest {
         dao.insert(book("ب"))
         dao.insert(book("ج"))
 
-        assertEquals(3, dao.observeRecentlyAdded("%%").first().size)
+        assertEquals(3, dao.observeRecentlyAdded("%%", "%%").first().size)
     }
 
     @Test
@@ -102,9 +102,9 @@ class BookDaoTest {
         dao.insert(book("Other"))
         dao.insert(book("حبوب"))
 
-        assertEquals(1, dao.observeRecentlyAdded("%hobbit%").first().size)
-        assertEquals(1, dao.observeRecentlyAdded("%حبوب%").first().size)
-        assertEquals(3, dao.observeRecentlyAdded("%%").first().size)
+        assertEquals(1, dao.observeRecentlyAdded("%hobbit%", "%hobbit%").first().size)
+        assertEquals(1, dao.observeRecentlyAdded("%حبوب%", "%حبوب%").first().size)
+        assertEquals(3, dao.observeRecentlyAdded("%%", "%%").first().size)
     }
 
     @Test
@@ -114,7 +114,7 @@ class BookDaoTest {
 
         // `NULL LIKE '%%'` is NULL, not true — without IFNULL in the query this row would vanish
         // from the library entirely.
-        assertEquals(1, dao.observeRecentlyAdded("%%").first().size)
+        assertEquals(1, dao.observeRecentlyAdded("%%", "%%").first().size)
     }
 
     @Test
@@ -124,7 +124,7 @@ class BookDaoTest {
         dao.insert(book("Other"))
 
         // The repository escapes user input before wrapping it, so a typed '%' is a literal.
-        assertEquals(1, dao.observeRecentlyAdded("%100\\%%").first().size)
+        assertEquals(1, dao.observeRecentlyAdded("%100\\%%", "%100\\%%").first().size)
     }
 
     @Test
@@ -134,7 +134,7 @@ class BookDaoTest {
         dao.insert(book("أول"))
         dao.insert(book("ثانٍ"))
 
-        val titles = dao.observeTitleAscending("%%").first().map { it.title }
+        val titles = dao.observeTitleAscending("%%", "%%").first().map { it.title }
 
         // The Arabic block is laid out in alphabetical order in Unicode, so a binary comparison
         // already yields the expected sequence without a custom collation: أ is U+0623 and ث is
@@ -149,7 +149,7 @@ class BookDaoTest {
         dao.insert(book("أول"))
         dao.insert(book("ثالث"))
 
-        assertEquals(listOf("ثالث", "أول"), dao.observeTitleDescending("%%").first().map { it.title })
+        assertEquals(listOf("ثالث", "أول"), dao.observeTitleDescending("%%", "%%").first().map { it.title })
     }
 
     @Test
@@ -159,7 +159,7 @@ class BookDaoTest {
         dao.insert(book("قرئ قديما", addedAt = 200, lastOpenedAt = 500))
         dao.insert(book("قرئ حديثا", addedAt = 300, lastOpenedAt = 900))
 
-        val titles = dao.observeRecentlyRead("%%").first().map { it.title }
+        val titles = dao.observeRecentlyRead("%%", "%%").first().map { it.title }
 
         assertEquals(listOf("قرئ حديثا", "قرئ قديما", "لم يفتح"), titles)
     }
@@ -171,7 +171,7 @@ class BookDaoTest {
         dao.insert(book(title = "أ", author = null))
         dao.insert(book(title = "ج", author = "زينب"))
 
-        val sorted = dao.observeByAuthor("%%").first()
+        val sorted = dao.observeByAuthor("%%", "%%").first()
 
         // An authorless book sorts by its own title rather than clumping at one end, and because
         // that title ("أ") is a prefix of "أحمد" it sorts immediately before it.

@@ -9,6 +9,7 @@ import com.mylibrary.core.domain.model.BookFormat
 import com.mylibrary.core.domain.model.Bookmark
 import com.mylibrary.core.domain.model.Folder
 import com.mylibrary.core.domain.model.ReadingLocator
+import com.mylibrary.core.common.ArabicText
 import com.mylibrary.core.domain.model.ReadingPosition
 
 /**
@@ -41,6 +42,13 @@ internal fun BookEntity.toDomain(): Book = Book(
     folderId = folderId,
 )
 
+/** The normalised/stemmed form a book is searched by (kept in sync on every write). */
+internal fun Book.normalizedTitle(): String = ArabicText.normalizeForSearch(title)
+
+/** The normalised/stemmed author, or empty for an authorless book. */
+internal fun Book.normalizedAuthor(): String =
+    author?.let(ArabicText::normalizeForSearch).orEmpty()
+
 internal fun Book.toEntity(): BookEntity = BookEntity(
     id = id,
     title = title,
@@ -55,6 +63,8 @@ internal fun Book.toEntity(): BookEntity = BookEntity(
     addedAt = addedAt,
     lastOpenedAt = lastOpenedAt,
     folderId = folderId,
+    titleNormalized = normalizedTitle(),
+    authorNormalized = normalizedAuthor(),
 )
 
 internal fun FolderEntity.toDomain(): Folder = Folder(

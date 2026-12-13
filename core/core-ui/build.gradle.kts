@@ -28,4 +28,5 @@ dependencies {
 
     androidTestImplementation(libs.androidx.test.junit)
     testImplementation(libs.junit)
+    testImplementation(libs.truth)
 }

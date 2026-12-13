@@ -118,4 +118,6 @@
     <!-- The page between two books of the same device folder -->
     <string name="reader_seam_finished">Finished:</string>
     <string name="reader_seam_next">Next:</string>
+    <string name="reader_bookmark_flashcard_created">Flashcard created from the bookmark.</string>
+    <string name="reader_bookmark_to_flashcard">Make flashcard</string>
 </resources>

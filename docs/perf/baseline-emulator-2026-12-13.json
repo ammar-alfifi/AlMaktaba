@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13T18:07:33.303521+00:00",
+  "authoritative": false,
+  "note": "authoritative=false means these numbers came from an emulator or were not marked with --authoritative. The performance plan requires a physical device; treat non-authoritative numbers as a smoke test, not a baseline.",
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android SDK built for x86_64",
+    "device": "emu64x",
+    "manufacturer": "unknown",
+    "sdk": "35",
+    "release": "15",
+    "abi": "x86_64",
+    "fingerprint": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+    "is_emulator": true
+  },
+  "build": {
+    "variant": "benchmark (initWith release: R8 + resource shrinking, profileable)",
+    "compilationMode": "None (no baseline profile yet; Stage 1 switches to Partial/Require)",
+    "iterations": 10
+  },
+  "journeys": {
+    "openPdf": {
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 41.468,
+          "p90": 52.332,
+          "p99": 269.126,
+          "min": 5.629,
+          "max": 613.177,
+          "count": 2800
+        },
+        "frameOverrunMs": {
+          "p50": 35.979,
+          "p90": 56.136,
+          "p99": 342.712,
+          "min": -3.618,
+          "max": 661.719,
+          "count": 2800
+        },
+        "frameCount": {
+          "p50": 281.5,
+          "p90": 285.1,
+          "p99": 285.91,
+          "min": 270.0,
+          "max": 286.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 28705.5,
+          "p90": 33953.3,
+          "p99": 36045.53,
+          "min": 18305.0,
+          "max": 36278.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 139966.0,
+          "p90": 152350.8,
+          "p99": 157557.48,
+          "min": 116608.0,
+          "max": 158136.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 97508.0,
+          "p90": 97512.0,
+          "p99": 97512.0,
+          "min": 97088.0,
+          "max": 97512.0,
+          "count": 10
+        }
+      }
+    },
+    "openEpub": {
+      "source": "macrobenchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/almaktaba_bench(AVD) - 15/com.mylibrary.macrobenchmark-benchmarkData.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 16.295,
+          "p90": 311.023,
+          "p99": 409.893,
+          "min": 7.35,
+          "max": 717.782,
+          "count": 248
+        },
+        "frameOverrunMs": {
+          "p50": 1.926,
+          "p90": 389.388,
+          "p99": 652.454,
+          "min": -8.522,
+          "max": 752.44,
+          "count": 248
+        },
+        "frameCount": {
+          "p50": 24.0,
+          "p90": 28.1,
+          "p99": 28.91,
+          "min": 22.0,
+          "max": 29.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 29579.0,
+          "p90": 39735.6,
+          "p99": 46171.86,
+          "min": 26122.0,
+          "max": 46887.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 151770.0,
+          "p90": 168314.8,
+          "p99": 178673.08,
+          "min": 118756.0,
+          "max": 179824.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 97976.0,
+          "p90": 98040.0,
+          "p99": 98040.0,
+          "min": 97692.0,
+          "max": 98040.0,
+          "count": 10
+        }
+      }
+    },
+    "libraryScroll": {
+      "source": "macrobenchmark/build/outputs/benchmark-reports/run1-raw.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 2.895,
+          "p90": 4.382,
+          "p99": 7.369,
+          "min": 1.953,
+          "max": 87.4,
+          "count": 9468
+        },
+        "frameOverrunMs": {
+          "p50": -12.216,
+          "p90": -10.775,
+          "p99": -7.019,
+          "min": -13.256,
+          "max": 98.198,
+          "count": 9468
+        },
+        "frameCount": {
+          "p50": 948.0,
+          "p90": 961.1,
+          "p99": 961.91,
+          "min": 924.0,
+          "max": 962.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 14038.5,
+          "p90": 15495.4,
+          "p99": 15498.64,
+          "min": 13353.0,
+          "max": 15499.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 145016.0,
+          "p90": 154154.4,
+          "p99": 155178.24,
+          "min": 105764.0,
+          "max": 155292.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 93988.0,
+          "p90": 94268.8,
+          "p99": 94275.28,
+          "min": 93824.0,
+          "max": 94276.0,
+          "count": 10
+        }
+      }
+    },
+    "readerPageTurn": {
+      "source": "macrobenchmark/build/outputs/benchmark-reports/run1-raw.json",
+      "frame": {
+        "frameDurationCpuMs": {
+          "p50": 3.916,
+          "p90": 8.277,
+          "p99": 21.506,
+          "min": 1.311,
+          "max": 77.77,
+          "count": 8433
+        },
+        "frameOverrunMs": {
+          "p50": -4.349,
+          "p90": -0.191,
+          "p99": 6.83,
+          "min": -13.162,
+          "max": 91.577,
+          "count": 8433
+        },
+        "frameCount": {
+          "p50": 845.5,
+          "p90": 873.5,
+          "p99": 877.55,
+          "min": 790.0,
+          "max": 878.0,
+          "count": 10
+        }
+      },
+      "memory": {
+        "memoryHeapSizeMaxKb": {
+          "p50": 52481.0,
+          "p90": 52513.5,
+          "p99": 52533.75,
+          "min": 52424.0,
+          "max": 52536.0,
+          "count": 10
+        },
+        "memoryRssAnonMaxKb": {
+          "p50": 308460.0,
+          "p90": 311617.6,
+          "p99": 312148.96,
+          "min": 293420.0,
+          "max": 312208.0,
+          "count": 10
+        },
+        "memoryRssFileMaxKb": {
+          "p50": 97324.0,
+          "p90": 97392.0,
+          "p99": 97392.0,
+          "min": 97000.0,
+          "max": 97392.0,
+          "count": 10
+        }
+      }
+    },
+    "coldStartup": {
+      "source": "macrobenchmark/build/outputs/benchmark-reports/run1-raw.json",
+      "startup": {
+        "timeToInitialDisplayMs": {
+          "p50": 162.705,
+          "p90": 171.634,
+          "p99": 174.432,
+          "min": 145.065,
+          "max": 174.743,
+          "count": 10
+        },
+        "timeToFullDisplayMs": {
+          "p50": 297.079,
+          "p90": 310.159,
+          "p99": 310.621,
+          "min": 268.605,
+          "max": 310.673,
+          "count": 10
+        }
+      }
+    }
+  }
+}

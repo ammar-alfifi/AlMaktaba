@@ -79,6 +79,25 @@ internal class RarArchiveSource private constructor(
         return@synchronized out.toByteArray()
     }
 
+    override fun readEntryByName(name: String): ByteArray? = synchronized(lock) {
+        if (closed) return@synchronized null
+        val header = headers.firstOrNull {
+            it.fileName.substringAfterLast('/').substringAfterLast('\\')
+                .equals(name.substringAfterLast('/').substringAfterLast('\\'), ignoreCase = true)
+        } ?: return@synchronized null
+        val declaredSize = header.fullUnpackSize
+        if (declaredSize <= 0L || declaredSize > ComicInfoParser.MAX_BYTES) {
+            return@synchronized null
+        }
+        val out = ByteArrayOutputStream(declaredSize.toInt())
+        try {
+            archive.extractFile(header, out)
+        } catch (error: Exception) {
+            return@synchronized null
+        }
+        out.toByteArray()
+    }
+
     override fun close() {
         synchronized(lock) {
             if (closed) return

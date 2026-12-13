@@ -91,6 +91,8 @@ class SettingsDataStore @Inject constructor(
         this[Keys.PAGE_TURN_EFFECT] = settings.pageTurnEffect.name
         this[Keys.HAPTICS_ENABLED] = settings.hapticsEnabled
         this[Keys.BUBBLE_ZOOM] = settings.bubbleZoom
+        this[Keys.AUTO_WARMTH] = settings.autoWarmth
+        this[Keys.EXPERIMENTAL_SHADER_PAGE_TURN] = settings.experimentalShaderPageTurn
     }
 
 }
@@ -143,6 +145,8 @@ private object Keys {
     val PAGE_TURN_EFFECT = stringPreferencesKey("page_turn_effect")
     val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
     val BUBBLE_ZOOM = booleanPreferencesKey("bubble_zoom")
+    val AUTO_WARMTH = booleanPreferencesKey("auto_warmth")
+    val EXPERIMENTAL_SHADER_PAGE_TURN = booleanPreferencesKey("experimental_shader_page_turn")
 }
 
 /**
@@ -196,6 +200,9 @@ private fun ReaderSettings.Companion.fromPreferences(preferences: Preferences): 
         pageTurnEffect = preferences[Keys.PAGE_TURN_EFFECT].toEnum(defaults.pageTurnEffect),
         hapticsEnabled = preferences[Keys.HAPTICS_ENABLED] ?: defaults.hapticsEnabled,
         bubbleZoom = preferences[Keys.BUBBLE_ZOOM] ?: defaults.bubbleZoom,
+        autoWarmth = preferences[Keys.AUTO_WARMTH] ?: defaults.autoWarmth,
+        experimentalShaderPageTurn = preferences[Keys.EXPERIMENTAL_SHADER_PAGE_TURN]
+            ?: defaults.experimentalShaderPageTurn,
     )
 }
 

@@ -18,7 +18,14 @@ import com.mylibrary.core.data.local.dao.FolderDao
 import com.mylibrary.core.data.source.SafFolderScanner
 import com.mylibrary.core.domain.engine.FolderScanner
 import com.mylibrary.core.data.local.dao.ReadingPositionDao
+import com.mylibrary.core.data.local.dao.FlashcardDao
+import com.mylibrary.core.data.local.dao.InkStrokeDao
+import com.mylibrary.core.data.local.dao.OcrWordDao
+import com.mylibrary.core.data.local.dao.ReaderProfileDao
+import com.mylibrary.core.data.local.dao.ReadingSessionDao
 import com.mylibrary.core.data.local.dao.SearchIndexDao
+import com.mylibrary.core.data.local.dao.SyncOpDao
+import com.mylibrary.core.data.local.dao.WorkDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -78,6 +85,29 @@ object DataModule {
 
     @Provides
     fun provideSearchIndexDao(database: MyLibraryDatabase): SearchIndexDao = database.searchIndexDao()
+
+    @Provides
+    fun provideReaderProfileDao(database: MyLibraryDatabase): ReaderProfileDao =
+        database.readerProfileDao()
+
+    @Provides
+    fun provideReadingSessionDao(database: MyLibraryDatabase): ReadingSessionDao =
+        database.readingSessionDao()
+
+    @Provides
+    fun provideSyncOpDao(database: MyLibraryDatabase): SyncOpDao = database.syncOpDao()
+
+    @Provides
+    fun provideWorkDao(database: MyLibraryDatabase): WorkDao = database.workDao()
+
+    @Provides
+    fun provideOcrWordDao(database: MyLibraryDatabase): OcrWordDao = database.ocrWordDao()
+
+    @Provides
+    fun provideInkStrokeDao(database: MyLibraryDatabase): InkStrokeDao = database.inkStrokeDao()
+
+    @Provides
+    fun provideFlashcardDao(database: MyLibraryDatabase): FlashcardDao = database.flashcardDao()
 
     /**
      * The scanner that enumerates a folder the user granted access to.

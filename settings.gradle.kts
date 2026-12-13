@@ -41,10 +41,21 @@ include(":feature:feature-settings")
 include(":feature:feature-search")
 
 // Format (decoder) modules
+include(":format:format-fb2")
 include(":format:format-pdf")
 include(":format:format-epub")
 include(":format:format-text")
 include(":format:format-archive")
+
+// Sync + personal modules (PLAN: everything network/heavy lives outside the pure :app).
+include(":sync:sync-kosync")
+include(":personal:personal-data")
+
+// Feature modules added by the perfect-library plan.
+include(":feature:feature-export")
+
+// Second, personal host app: same features, plus INTERNET and the sync/personal modules.
+include(":app-personal")
 
 // Performance harness. Neither module ships in the app: `:macrobenchmark` measures it and
 // `:baselineprofile` generates the profile that is packaged into it.

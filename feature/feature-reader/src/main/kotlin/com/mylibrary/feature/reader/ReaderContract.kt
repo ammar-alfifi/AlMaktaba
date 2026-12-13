@@ -377,6 +377,13 @@ sealed interface ReaderIntent {
     /** Puts back a bookmark this session deleted, from the undo action on the snackbar. */
     data class UndoDeleteBookmark(val bookmark: Bookmark) : ReaderIntent
 
+    /**
+     * Turns a bookmark/highlight into a flashcard (the Reader→Knowledge loop, PLAN §2.3):
+     * the highlighted text becomes the front, its note (or the text itself) the back, scheduled
+     * by FSRS and always one tap back to this exact locator.
+     */
+    data class CreateFlashcard(val bookmark: Bookmark) : ReaderIntent
+
     /** A link inside the document was tapped. The engine decides where it goes. */
     data class FollowLink(val href: String) : ReaderIntent
 
@@ -485,6 +492,9 @@ sealed interface ReaderMessage {
 
     /** An edit to a bookmark's note or colour was saved. */
     data object BookmarkSaved : ReaderMessage
+
+    /** A flashcard was created from a bookmark (Reader→Knowledge loop). */
+    data object FlashcardCreated : ReaderMessage
 
     data object NoSearchResults : ReaderMessage
     data object SearchUnavailable : ReaderMessage

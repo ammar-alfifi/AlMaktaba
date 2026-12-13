@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # JDK 21 is pinned (PLAN Phase 0): pdfium-android ships Java-21 bytecode, so unit tests
+      # must RUN on JDK 21 even though shipped bytecode stays at 17. On JDK 17 the
+      # :format:format-pdf mapping tests die with UnsupportedClassVersionError.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The purity contract as a build gate, before anything compiles: :app must never gain
+      # INTERNET/permissions (PLAN §1.1). Mirrors ManifestPurityTest for test-skipped runs.
+      - name: Manifest purity gate
+        run: ./scripts/check-manifest-purity.sh
+
+      - name: Unit tests (JDK 21)
+        run: ./gradlew test --stacktrace
+
+      - name: Assemble both apps
+        run: ./gradlew :app:assembleDebug :app-personal:assembleDebug

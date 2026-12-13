@@ -16,7 +16,9 @@ import kotlinx.coroutines.flow.Flow
  * injection risk and impossible for the compiler to verify. Five small verified queries are the
  * cheaper trade.
  *
- * All of them take the same search [pattern] (already wrapped in `%` and escaped by the repository)
+ * All of them take the same dual search patterns (`pattern` for the raw title/author,
+ * `normalizedPattern` for their normalised/stemmed copies — see PLAN Phase 1.3), wrapped in `%`
+ * and escaped by the repository
  * so that filtering and ordering compose without a second query path. `IFNULL(author, '')` is what
  * lets a book with no author still match: `NULL LIKE '%x%'` is `NULL`, not false, and would
  * silently drop those rows.
@@ -31,48 +33,48 @@ interface BookDao {
     @Query(
         """
         SELECT * FROM books
-        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\'
+        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\' OR titleNormalized LIKE :normalizedPattern ESCAPE '\' OR IFNULL(authorNormalized, '') LIKE :normalizedPattern ESCAPE '\'
         ORDER BY CASE WHEN lastOpenedAt IS NULL THEN 1 ELSE 0 END, lastOpenedAt DESC, addedAt DESC
         """,
     )
-    fun observeRecentlyRead(pattern: String): Flow<List<BookEntity>>
+    fun observeRecentlyRead(pattern: String, normalizedPattern: String): Flow<List<BookEntity>>
 
     @Query(
         """
         SELECT * FROM books
-        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\'
+        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\' OR titleNormalized LIKE :normalizedPattern ESCAPE '\' OR IFNULL(authorNormalized, '') LIKE :normalizedPattern ESCAPE '\'
         ORDER BY addedAt DESC
         """,
     )
-    fun observeRecentlyAdded(pattern: String): Flow<List<BookEntity>>
+    fun observeRecentlyAdded(pattern: String, normalizedPattern: String): Flow<List<BookEntity>>
 
     @Query(
         """
         SELECT * FROM books
-        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\'
+        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\' OR titleNormalized LIKE :normalizedPattern ESCAPE '\' OR IFNULL(authorNormalized, '') LIKE :normalizedPattern ESCAPE '\'
         ORDER BY title COLLATE NOCASE ASC
         """,
     )
-    fun observeTitleAscending(pattern: String): Flow<List<BookEntity>>
+    fun observeTitleAscending(pattern: String, normalizedPattern: String): Flow<List<BookEntity>>
 
     @Query(
         """
         SELECT * FROM books
-        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\'
+        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\' OR titleNormalized LIKE :normalizedPattern ESCAPE '\' OR IFNULL(authorNormalized, '') LIKE :normalizedPattern ESCAPE '\'
         ORDER BY title COLLATE NOCASE DESC
         """,
     )
-    fun observeTitleDescending(pattern: String): Flow<List<BookEntity>>
+    fun observeTitleDescending(pattern: String, normalizedPattern: String): Flow<List<BookEntity>>
 
     /** Author first, falling back to the title so authorless books stay in a sensible place. */
     @Query(
         """
         SELECT * FROM books
-        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\'
+        WHERE title LIKE :pattern ESCAPE '\' OR IFNULL(author, '') LIKE :pattern ESCAPE '\' OR titleNormalized LIKE :normalizedPattern ESCAPE '\' OR IFNULL(authorNormalized, '') LIKE :normalizedPattern ESCAPE '\'
         ORDER BY IFNULL(author, title) COLLATE NOCASE ASC
         """,
     )
-    fun observeByAuthor(pattern: String): Flow<List<BookEntity>>
+    fun observeByAuthor(pattern: String, normalizedPattern: String): Flow<List<BookEntity>>
 
     @Query("SELECT * FROM books WHERE id = :bookId")
     fun observeById(bookId: Long): Flow<BookEntity?>

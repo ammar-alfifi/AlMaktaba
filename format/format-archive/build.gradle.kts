@@ -12,6 +12,7 @@ dependencies {
     api(project(":core:core-domain"))
     implementation(project(":core:core-common"))
     implementation(libs.junrar)
+    implementation(libs.jsoup)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)

@@ -1,5 +1,6 @@
 package com.mylibrary.core.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -36,6 +37,13 @@ data class SearchIndexEntity(
     val label: String?,
     val locator: String,
     val text: String,
+    /**
+     * Normalised + light-stemmed copy of [text] for Arabic-aware search (PLAN Phase 1.3).
+     * The dual column is the point: `text` keeps exact matching honest, this one makes a query
+     * for كتاب find الكتابُ — and a query for a stem find its inflections.
+     */
+    @ColumnInfo(defaultValue = "''")
+    val textNormalized: String = "",
 )
 
 /**

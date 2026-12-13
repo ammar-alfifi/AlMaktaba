@@ -33,6 +33,18 @@ internal object BenchmarkTarget {
      */
     const val READER_BOOK_TITLE = "0000_benchmark_100_pages"
 
+    /**
+     * The PDF fixture in the reader folder. Its generated PDF carries no document title the
+     * engine reports, so the shelf shows the file stem: "large_pages" (verified on device).
+     */
+    const val PDF_BOOK_TITLE = "large_pages"
+
+    /**
+     * The EPUB fixture, found by its unique fixture index: its dc:title is "كتاب تجريبي 9002",
+     * not its file name (verified on device).
+     */
+    const val EPUB_BOOK_TITLE = "9002"
+
     /** How long to wait for a node that should already be on screen. */
     const val NODE_TIMEOUT_MS = 20_000L
 
