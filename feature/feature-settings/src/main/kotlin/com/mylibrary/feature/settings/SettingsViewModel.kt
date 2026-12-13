@@ -62,7 +62,7 @@ class SettingsViewModel @Inject constructor(
                     runCatching { exportBackup(appVersionName) }
                         .onSuccess { bytes -> sendEffect(SettingsEffect.BackupBytesReady(bytes)) }
                         .onFailure {
-                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_failed))
+                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_export_failed))
                         }
                 }
                 return
@@ -72,7 +72,7 @@ class SettingsViewModel @Inject constructor(
                     sendEffect(
                         SettingsEffect.ShowMessage(
                             if (intent.success) R.string.settings_backup_export_done
-                            else R.string.settings_backup_failed,
+                            else R.string.settings_backup_export_failed,
                         ),
                     )
                 }
@@ -85,7 +85,7 @@ class SettingsViewModel @Inject constructor(
                             sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_import_done))
                         }
                         .onFailure {
-                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_failed))
+                            sendEffect(SettingsEffect.ShowMessage(R.string.settings_backup_import_failed))
                         }
                 }
                 return

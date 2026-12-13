@@ -18,25 +18,65 @@
     <string name="lib_filter_favorites">المفضلة</string>
 
     <!-- Empty / filtered states -->
-    <string name="lib_empty_title">لا توجد كتب بعد</string>
-    <string name="lib_empty_message">أضف أول كتاب لك بصيغة PDF أو EPUB أو TXT أو CBZ أو CBR للبدء.</string>
+    <string name="lib_empty_title">لا كتب بعد</string>
+    <string name="lib_empty_message">أضف أول كتاب لك بصيغة PDF أو EPUB أو TXT أو CBZ أو CBR.</string>
     <string name="lib_no_matches_title">لا نتائج مطابقة</string>
-    <string name="lib_no_matches_message">لا يوجد كتاب يطابق عوامل التصفية الحالية. جرّب إلغاء بعضها.</string>
-    <string name="lib_clear_filters">إلغاء التصفية</string>
+    <string name="lib_no_matches_message">لا كتاب يطابق التصفية الحالية. جرّب إلغاء بعضها.</string>
+    <string name="lib_clear_filters">مسح التصفية</string>
 
-    <!-- Import -->
-    <string name="lib_import_result">تمت إضافة %1$d كتاب</string>
-    <string name="lib_import_result_with_skipped">تمت إضافة %1$d، و%2$d موجودة مسبقاً، و%3$d غير مدعومة</string>
-    <string name="lib_import_nothing">لم تتم إضافة أي كتاب</string>
+    <!-- Import. Counts need every Arabic plural category: the noun, its verb and its adjective
+         all change between one, two, a few and many. Multi-count outcomes are built from the
+         lib_count_* segment plurals below, joined with lib_message_separator. -->
+    <plurals name="lib_import_result">
+        <item quantity="zero">لم يُضَف أي كتاب</item>
+        <item quantity="one">أُضيف كتاب واحد</item>
+        <item quantity="two">أُضيف كتابان</item>
+        <item quantity="few">أُضيفت %1$d كتب</item>
+        <item quantity="many">أُضيف %1$d كتابًا</item>
+        <item quantity="other">أُضيف %1$d كتابًا</item>
+    </plurals>
+    <plurals name="lib_count_present">
+        <item quantity="zero">لا شيء موجود مسبقًا</item>
+        <item quantity="one">كتاب واحد موجود مسبقًا</item>
+        <item quantity="two">كتابان موجودان مسبقًا</item>
+        <item quantity="few">%1$d كتب موجودة مسبقًا</item>
+        <item quantity="many">%1$d كتابًا موجودًا مسبقًا</item>
+        <item quantity="other">%1$d كتابًا موجودًا مسبقًا</item>
+    </plurals>
+    <plurals name="lib_count_unsupported">
+        <item quantity="zero">لا شيء غير مدعوم</item>
+        <item quantity="one">كتاب واحد غير مدعوم</item>
+        <item quantity="two">كتابان غير مدعومان</item>
+        <item quantity="few">%1$d كتب غير مدعومة</item>
+        <item quantity="many">%1$d كتابًا غير مدعومًا</item>
+        <item quantity="other">%1$d كتابًا غير مدعومًا</item>
+    </plurals>
+    <plurals name="lib_count_missing">
+        <item quantity="zero">لا شيء مفقود من الجهاز</item>
+        <item quantity="one">كتاب واحد لم يعد موجودًا على الجهاز</item>
+        <item quantity="two">كتابان لم يعودا موجودين على الجهاز</item>
+        <item quantity="few">%1$d كتب لم تعد موجودة على الجهاز</item>
+        <item quantity="many">%1$d كتابًا لم يعد موجودًا على الجهاز</item>
+        <item quantity="other">%1$d كتابًا لم يعد موجودًا على الجهاز</item>
+    </plurals>
+    <string name="lib_message_separator">"، "</string>
+    <string name="lib_import_nothing">لم يُضَف أي كتاب</string>
 
     <!-- Continue reading: the book the reader was last in, within the folder chip that is selected -->
     <string name="lib_continue_in_folder">متابعة القراءة من «%1$s»</string>
 
     <!-- Context menu -->
-    <string name="lib_menu_details">التفاصيل</string>
-    <string name="lib_menu_select">تحديد</string>
+    <string name="lib_menu_details">تفاصيل الكتاب</string>
+    <string name="lib_menu_select">تحديد الكتاب</string>
     <string name="lib_select_all">تحديد الكل</string>
-    <string name="lib_selected_count">%1$d محدد</string>
+    <plurals name="lib_selected_count">
+        <item quantity="zero">لا شيء محدد</item>
+        <item quantity="one">كتاب واحد محدد</item>
+        <item quantity="two">كتابان محددان</item>
+        <item quantity="few">%1$d كتب محددة</item>
+        <item quantity="many">%1$d كتابًا محددًا</item>
+        <item quantity="other">%1$d كتابًا محددًا</item>
+    </plurals>
     <string name="lib_menu_add_favorite">إضافة إلى المفضلة</string>
     <string name="lib_menu_remove_favorite">إزالة من المفضلة</string>
     <string name="lib_menu_delete">حذف من المكتبة</string>
@@ -45,21 +85,35 @@
     <string name="lib_delete_title">حذف الكتاب؟</string>
     <string name="lib_delete_message">سيُحذف «%1$s» من مكتبتك مع موضع القراءة والإشارات المرجعية. الملف الأصلي لن يُمس.</string>
     <string name="lib_delete_selected_title">حذف الكتب المحددة؟</string>
-    <string name="lib_delete_selected_message">سيُحذف %1$d كتاباً من مكتبتك مع مواضع القراءة والإشارات المرجعية. الملفات الأصلية لن تُمس.</string>
-    <string name="lib_books_favorited">أُضيفت الكتب المحددة إلى المفضلة</string>
+    <plurals name="lib_delete_selected_message">
+        <item quantity="zero">لا كتب محددة للحذف</item>
+        <item quantity="one">سيُحذف كتاب واحد من مكتبتك مع موضع قراءته وإشاراته المرجعية. ملفه الأصلي لن يُمس.</item>
+        <item quantity="two">سيُحذف كتابان من مكتبتك مع مواضع القراءة والإشارات المرجعية. الملفات الأصلية لن تُمس.</item>
+        <item quantity="few">سيُحذف %1$d كتب من مكتبتك مع مواضع القراءة والإشارات المرجعية. الملفات الأصلية لن تُمس.</item>
+        <item quantity="many">سيُحذف %1$d كتابًا من مكتبتك مع مواضع القراءة والإشارات المرجعية. الملفات الأصلية لن تُمس.</item>
+        <item quantity="other">سيُحذف %1$d كتابًا من مكتبتك مع مواضع القراءة والإشارات المرجعية. الملفات الأصلية لن تُمس.</item>
+    </plurals>
+    <plurals name="lib_books_favorited">
+        <item quantity="zero">لم يُضَف أي كتاب إلى المفضلة</item>
+        <item quantity="one">أُضيف كتاب واحد إلى المفضلة</item>
+        <item quantity="two">أُضيف كتابان إلى المفضلة</item>
+        <item quantity="few">أُضيفت %1$d كتب إلى المفضلة</item>
+        <item quantity="many">أُضيف %1$d كتابًا إلى المفضلة</item>
+        <item quantity="other">أُضيف %1$d كتابًا إلى المفضلة</item>
+    </plurals>
     <string name="lib_delete_confirm">حذف</string>
-    <string name="lib_book_deleted">تم حذف الكتاب</string>
+    <string name="lib_book_deleted">حُذف الكتاب</string>
 
     <!-- Details screen -->
     <string name="lib_details_title">تفاصيل الكتاب</string>
     <string name="lib_details_not_found_title">الكتاب غير موجود</string>
-    <string name="lib_details_not_found_message">ربما حُذف هذا الكتاب من المكتبة.</string>
-    <string name="lib_details_read">قراءة</string>
+    <string name="lib_details_not_found_message">ربما حُذف الكتاب من المكتبة.</string>
+    <string name="lib_details_read">ابدأ القراءة</string>
     <string name="lib_details_continue">متابعة القراءة</string>
-    <string name="lib_details_progress">التقدم</string>
+    <string name="lib_details_progress">تقدّم القراءة</string>
     <string name="lib_details_bookmarks">الإشارات المرجعية</string>
     <string name="lib_bookmark_deleted">حُذفت الإشارة المرجعية</string>
-    <string name="lib_details_no_bookmarks">لا توجد إشارات مرجعية في هذا الكتاب بعد.</string>
+    <string name="lib_details_no_bookmarks">لا إشارات مرجعية في هذا الكتاب بعد.</string>
     <string name="lib_details_added_on">أُضيف في %1$s</string>
     <string name="lib_details_last_read">آخر قراءة %1$s</string>
     <string name="lib_details_unknown_author">مؤلف غير معروف</string>
@@ -74,7 +128,14 @@
     <string name="lib_folder_all">كل الكتب</string>
     <string name="lib_folders_title">مجلداتك</string>
     <string name="lib_folders_manage">المجلدات</string>
-    <string name="lib_folder_book_count">%1$d كتاب</string>
+    <plurals name="lib_folder_book_count">
+        <item quantity="zero">لا كتب</item>
+        <item quantity="one">كتاب واحد</item>
+        <item quantity="two">كتابان</item>
+        <item quantity="few">%1$d كتب</item>
+        <item quantity="many">%1$d كتابًا</item>
+        <item quantity="other">%1$d كتابًا</item>
+    </plurals>
     <string name="lib_folder_cd">خيارات المجلد</string>
     <string name="lib_folder_menu_rescan">إعادة الفحص</string>
     <string name="lib_folder_menu_rename">إعادة تسمية</string>
@@ -87,18 +148,37 @@
     <string name="lib_folder_rename_title">إعادة تسمية المجلد</string>
     <string name="lib_folder_rename_label">اسم المجلد</string>
     <string name="lib_folder_delete_title">حذف المجلد؟</string>
-    <string name="lib_folder_delete_message">سيُزال «%1$s» من مكتبتك، و%2$d كتاباً من كتبه ستبقى في مكتبتك بدون مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</string>
+    <plurals name="lib_folder_delete_message">
+        <item quantity="zero">سيُزال «%1$s» من مكتبتك. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+        <item quantity="one">سيُزال «%1$s» من مكتبتك، وسيبقى كتاب واحد منه في مكتبتك بلا مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+        <item quantity="two">سيُزال «%1$s» من مكتبتك، وسيبقى كتابان منه في مكتبتك بلا مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+        <item quantity="few">سيُزال «%1$s» من مكتبتك، وستبقى %2$d كتب منه في مكتبتك بلا مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+        <item quantity="many">سيُزال «%1$s» من مكتبتك، وسيبقى %2$d كتابًا منه في مكتبتك بلا مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+        <item quantity="other">سيُزال «%1$s» من مكتبتك، وسيبقى %2$d كتابًا منه في مكتبتك بلا مجلد. مواضع القراءة والإشارات المرجعية لن تُمس.</item>
+    </plurals>
     <string name="lib_folder_delete_contents">حذف كتب هذا المجلد أيضاً</string>
-    <string name="lib_folder_deleted">تم حذف المجلد</string>
-    <string name="lib_folder_renamed">تمت إعادة تسمية المجلد</string>
+    <string name="lib_folder_deleted">حُذف المجلد</string>
+    <string name="lib_folder_renamed">أُعيدت تسمية المجلد</string>
     <string name="lib_folder_importing">جارٍ الاستيراد من «%1$s»…</string>
-    <string name="lib_folder_imported">أُضيف %1$d من «%2$s»</string>
-    <string name="lib_folder_imported_with_skipped">أُضيف %1$d من «%2$s»، و%3$d موجودة مسبقاً، و%4$d غير مدعومة</string>
+    <plurals name="lib_folder_imported">
+        <item quantity="zero">لم يُضَف أي كتاب من «%2$s»</item>
+        <item quantity="one">أُضيف كتاب واحد من «%2$s»</item>
+        <item quantity="two">أُضيف كتابان من «%2$s»</item>
+        <item quantity="few">أُضيفت %1$d كتب من «%2$s»</item>
+        <item quantity="many">أُضيف %1$d كتابًا من «%2$s»</item>
+        <item quantity="other">أُضيف %1$d كتابًا من «%2$s»</item>
+    </plurals>
     <string name="lib_folder_imported_all_present">كل ملفات «%1$s» موجودة في مكتبتك</string>
-    <string name="lib_folder_imported_nothing">لم يُعثر على ملفات مدعومة في هذا المجلد</string>
-    <string name="lib_folder_rescanned_missing">أُضيف %1$d، و%2$d لم تعد موجودة على الجهاز</string>
+    <string name="lib_folder_imported_nothing">لم نجد ملفات مدعومة في هذا المجلد</string>
     <string name="lib_folder_rescan_all_present">لا جديد في «%1$s»</string>
-    <string name="lib_folder_scan_truncated">المجلد كبير جداً؛ توقف الفحص عند %1$d ملف</string>
+    <plurals name="lib_folder_scan_truncated">
+        <item quantity="zero">المجلد كبير جدًا؛ لم يُفحص أي ملف</item>
+        <item quantity="one">المجلد كبير جدًا؛ توقّف الفحص عند ملف واحد</item>
+        <item quantity="two">المجلد كبير جدًا؛ توقّف الفحص عند ملفين</item>
+        <item quantity="few">المجلد كبير جدًا؛ توقّف الفحص عند %1$d ملفات</item>
+        <item quantity="many">المجلد كبير جدًا؛ توقّف الفحص عند %1$d ملفًا</item>
+        <item quantity="other">المجلد كبير جدًا؛ توقّف الفحص عند %1$d ملفًا</item>
+    </plurals>
     <string name="lib_folder_permission_lost">تعذّر الوصول إلى المجلد. أضفه مرة أخرى لمنح الوصول.</string>
     <string name="lib_book_moved">نُقل الكتاب إلى «%1$s»</string>
     <string name="lib_book_unfiled">أُزيل الكتاب من مجلده</string>

@@ -172,8 +172,8 @@ sealed interface LibraryMessage {
     data object BookDeleted : LibraryMessage
     data object BooksDeleted : LibraryMessage
 
-    /** Every ticked book was added to the favourites. */
-    data object BooksFavorited : LibraryMessage
+    /** Every ticked book was added to the favourites. Carries the count: its noun and verb agree differently for one, two, a few and many. */
+    data class BooksFavorited(val count: Int) : LibraryMessage
 
     data class FolderImported(val summary: FolderImportSummary) : LibraryMessage
     data class FolderRescanned(val summary: FolderImportSummary) : LibraryMessage

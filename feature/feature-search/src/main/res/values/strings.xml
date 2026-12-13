@@ -14,7 +14,7 @@
 
     <!-- Searching inside books -->
     <string name="search_filter_inside_books">البحث داخل الكتب</string>
-    <string name="search_filter_inside_books_note">يُفهرَس كل كتاب مرة واحدة عند أول بحث، ثم يصبح البحث فوريًا.</string>
+    <string name="search_filter_inside_books_note">نفهرس كل كتاب عند أول بحث، ثم يصبح البحث فوريًا.</string>
     <string name="search_scanning">جارٍ البحث داخل الكتب…</string>
 
     <!-- Sections and matches -->
@@ -25,16 +25,16 @@
     <!-- Empty states -->
     <string name="search_empty_hint_title">ابحث في مكتبتك</string>
     <string name="search_empty_hint_message">اكتب عنوانًا أو اسم مؤلف للبحث في مكتبتك، أو شغّل «البحث داخل الكتب» للبحث في النصوص.</string>
-    <string name="search_empty_no_results_title">لا توجد نتائج</string>
-    <string name="search_empty_no_results_message">لم نعثر على أي تطابق لـ «%1$s».</string>
+    <string name="search_empty_no_results_title">لا نتائج</string>
+    <string name="search_empty_no_results_message">لم نجد تطابقًا لـ «%1$s».</string>
     <string name="search_empty_inside_off_title">لا نتائج في العناوين والمؤلفين</string>
     <string name="search_empty_inside_off_message">لم يشمل البحث نصوص الكتب. شغّل «البحث داخل الكتب» للبحث في نص كل كتاب في مكتبتك.</string>
     <string name="search_empty_inside_off_action">البحث داخل الكتب</string>
 
     <!-- Recent queries -->
-    <string name="search_recent_title">عمليات بحث سابقة</string>
+    <string name="search_recent_title">بحث سابق</string>
     <string name="search_recent_clear">مسح الكل</string>
-    <string name="search_cd_remove_recent">إزالة من عمليات البحث السابقة</string>
+    <string name="search_cd_remove_recent">إزالة من البحث السابق</string>
 
     <!-- Transient messages -->
     <string name="search_message_empty_query">اكتب كلمة للبحث عنها</string>

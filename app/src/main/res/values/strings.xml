@@ -18,13 +18,13 @@
     <string name="nav_settings">الإعدادات</string>
 
     <!-- Opening a book sent by another app -->
-    <string name="app_open_file_failed">تعذّر إضافة هذا الملف إلى المكتبة. الصيغة غير مدعومة أو الملف غير متاح.</string>
+    <string name="app_open_file_failed">تعذّرت إضافة الملف إلى المكتبة. الصيغة غير مدعومة أو الملف غير متاح.</string>
 
     <!-- Content descriptions -->
 
     <!-- Continue-reading widget -->
     <string name="widget_description">أكمل القراءة من حيث توقفت</string>
-    <string name="widget_empty">لا يوجد كتاب قيد القراءة بعد</string>
+    <string name="widget_empty">لا كتاب قيد القراءة بعد</string>
     <string name="widget_open_library">افتح المكتبة</string>
 
     <!-- Launcher shortcut -->

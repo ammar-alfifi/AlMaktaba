@@ -414,7 +414,7 @@ class LibraryViewModel @Inject constructor(
         setState { copy(isSelecting = false, selectedBookIds = emptySet()) }
         launch {
             ids.forEach { id -> toggleFavorite(id, true) }
-            emit(LibraryEffect.ShowMessage(LibraryMessage.BooksFavorited))
+            emit(LibraryEffect.ShowMessage(LibraryMessage.BooksFavorited(ids.size)))
         }
     }
 

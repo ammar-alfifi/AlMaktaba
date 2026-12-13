@@ -63,7 +63,8 @@
     <string name="settings_backup_export_summary">One ZIP file with your books, positions, bookmarks, statistics and settings.</string>
     <string name="settings_backup_import">Import backup</string>
     <string name="settings_backup_import_summary">Merges the backup into your current library, re-linked to the same files on this device.</string>
-    <string name="settings_backup_export_done">Backup exported successfully.</string>
-    <string name="settings_backup_import_done">Backup imported successfully.</string>
-    <string name="settings_backup_failed">That did not work. Make sure the file is a valid library backup.</string>
+    <string name="settings_backup_export_done">Backup exported.</string>
+    <string name="settings_backup_import_done">Backup imported.</string>
+    <string name="settings_backup_export_failed">The backup could not be exported. Check your free storage and try again.</string>
+    <string name="settings_backup_import_failed">The backup could not be imported. Make sure the file is a valid backup from this library.</string>
 </resources>

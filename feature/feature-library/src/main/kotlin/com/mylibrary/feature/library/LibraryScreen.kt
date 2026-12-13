@@ -67,6 +67,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -477,8 +478,9 @@ fun LibraryScreen(
             title = { Text(stringResource(R.string.lib_delete_selected_title)) },
             text = {
                 Text(
-                    stringResource(
-                        R.string.lib_delete_selected_message,
+                    pluralStringResource(
+                        R.plurals.lib_delete_selected_message,
+                        state.selectedBookIds.size,
                         state.selectedBookIds.size,
                     ),
                 )
@@ -572,7 +574,7 @@ private fun LibrarySelectionTopBar(
     onIntent: (LibraryIntent) -> Unit,
 ) {
     TopAppBar(
-        title = { Text(stringResource(R.string.lib_selected_count, selectedCount)) },
+        title = { Text(pluralStringResource(R.plurals.lib_selected_count, selectedCount, selectedCount)) },
         navigationIcon = {
             IconButton(onClick = { onIntent(LibraryIntent.ClearSelection) }) {
                 Icon(
@@ -958,6 +960,28 @@ private fun sortLabel(sort: LibrarySort): String = stringResource(
     },
 )
 
+/**
+ * Joins the non-empty outcome segments of a counted message ("added 3 books", "2 already in the
+ * library", ...). Each segment is its own plurals resource keyed on its own count, because Arabic
+ * changes the noun and its agreement per count: one template carrying three numbers cannot stay
+ * grammatical for one, two, a few and many at once.
+ */
+@Composable
+private fun joinCountSegments(segments: List<String?>): String =
+    segments.filterNotNull().joinToString(stringResource(R.string.lib_message_separator))
+
+@Composable
+private fun addedSegment(count: Int): String? =
+    if (count > 0) pluralStringResource(R.plurals.lib_import_result, count, count) else null
+
+@Composable
+private fun presentSegment(count: Int): String? =
+    if (count > 0) pluralStringResource(R.plurals.lib_count_present, count, count) else null
+
+@Composable
+private fun unsupportedSegment(count: Int): String? =
+    if (count > 0) pluralStringResource(R.plurals.lib_count_unsupported, count, count) else null
+
 /** Resolves an import/delete outcome into text in the user's current language. */
 @Composable
 private fun libraryMessageText(message: LibraryMessage): String = when (message) {
@@ -966,12 +990,13 @@ private fun libraryMessageText(message: LibraryMessage): String = when (message)
         when {
             summary.imported == 0 && summary.total == 0 -> stringResource(R.string.lib_import_nothing)
             summary.alreadyInLibrary == 0 && summary.unsupported == 0 ->
-                stringResource(R.string.lib_import_result, summary.imported)
-            else -> stringResource(
-                R.string.lib_import_result_with_skipped,
-                summary.imported,
-                summary.alreadyInLibrary,
-                summary.unsupported,
+                pluralStringResource(R.plurals.lib_import_result, summary.imported, summary.imported)
+            else -> joinCountSegments(
+                listOf(
+                    addedSegment(summary.imported),
+                    presentSegment(summary.alreadyInLibrary),
+                    unsupportedSegment(summary.unsupported),
+                ),
             )
         }
     }
@@ -979,7 +1004,8 @@ private fun libraryMessageText(message: LibraryMessage): String = when (message)
     LibraryMessage.ImportFailed -> stringResource(com.mylibrary.core.ui.R.string.ui_error_unexpected)
     LibraryMessage.BookDeleted -> stringResource(R.string.lib_book_deleted)
     LibraryMessage.BooksDeleted -> stringResource(R.string.lib_book_deleted)
-    LibraryMessage.BooksFavorited -> stringResource(R.string.lib_books_favorited)
+    is LibraryMessage.BooksFavorited ->
+        pluralStringResource(R.plurals.lib_books_favorited, message.count, message.count)
 
     is LibraryMessage.FolderImported -> folderSummaryText(message.summary, rescan = false)
     is LibraryMessage.FolderRescanned -> folderSummaryText(message.summary, rescan = true)
@@ -987,7 +1013,7 @@ private fun libraryMessageText(message: LibraryMessage): String = when (message)
     LibraryMessage.FolderRenamed -> stringResource(R.string.lib_folder_renamed)
     is LibraryMessage.FolderDeleted -> stringResource(R.string.lib_folder_deleted)
     is LibraryMessage.FolderScanTruncated ->
-        stringResource(R.string.lib_folder_scan_truncated, message.limit)
+        pluralStringResource(R.plurals.lib_folder_scan_truncated, message.limit, message.limit)
 
     is LibraryMessage.BookMoved -> message.folderName?.let { name ->
         stringResource(R.string.lib_book_moved, name)
@@ -1011,22 +1037,31 @@ private fun folderSummaryText(summary: FolderImportSummary, rescan: Boolean): St
         stringResource(R.string.lib_folder_imported_nothing)
 
     summary.imported == 0 && rescan && summary.missing > 0 ->
-        stringResource(R.string.lib_folder_rescanned_missing, 0, summary.missing)
+        pluralStringResource(R.plurals.lib_count_missing, summary.missing, summary.missing)
 
     summary.imported == 0 && rescan -> stringResource(R.string.lib_folder_rescan_all_present, summary.folderName)
     summary.imported == 0 -> stringResource(R.string.lib_folder_imported_all_present, summary.folderName)
 
     summary.missing > 0 ->
-        stringResource(R.string.lib_folder_rescanned_missing, summary.imported, summary.missing)
+        joinCountSegments(
+            listOf(
+                addedSegment(summary.imported),
+                pluralStringResource(R.plurals.lib_count_missing, summary.missing, summary.missing),
+            ),
+        )
 
     summary.alreadyInLibrary == 0 && summary.unsupported == 0 ->
-        stringResource(R.string.lib_folder_imported, summary.imported, summary.folderName)
+        pluralStringResource(R.plurals.lib_folder_imported, summary.imported, summary.imported, summary.folderName)
 
-    else -> stringResource(
-        R.string.lib_folder_imported_with_skipped,
-        summary.imported,
-        summary.folderName,
-        summary.alreadyInLibrary,
-        summary.unsupported,
+    else -> joinCountSegments(
+        listOf(
+            if (summary.imported > 0) {
+                pluralStringResource(R.plurals.lib_folder_imported, summary.imported, summary.imported, summary.folderName)
+            } else {
+                null
+            },
+            presentSegment(summary.alreadyInLibrary),
+            unsupportedSegment(summary.unsupported),
+        ),
     )
 }

@@ -45,7 +45,7 @@ class AppLanguageTest {
         val english = baseContext.withAppLanguage(AppLanguage.ENGLISH)
 
         assertEquals(
-            "لا توجد كتب بعد",
+            "لا كتب بعد",
             arabic.getString(com.mylibrary.feature.library.R.string.lib_empty_title),
         )
         assertEquals(

@@ -24,8 +24,27 @@
     <string name="lib_clear_filters">Clear filters</string>
 
     <!-- Import -->
-    <string name="lib_import_result">Added %1$d book(s)</string>
-    <string name="lib_import_result_with_skipped">Added %1$d, %2$d already in the library, %3$d unsupported</string>
+    <plurals name="lib_import_result">
+        <item quantity="zero">Nothing added</item>
+        <item quantity="one">Added 1 book</item>
+        <item quantity="other">Added %1$d books</item>
+    </plurals>
+    <plurals name="lib_count_present">
+        <item quantity="zero">No books already in the library</item>
+        <item quantity="one">1 book already in the library</item>
+        <item quantity="other">%1$d books already in the library</item>
+    </plurals>
+    <plurals name="lib_count_unsupported">
+        <item quantity="zero">No unsupported books</item>
+        <item quantity="one">1 unsupported book</item>
+        <item quantity="other">%1$d unsupported books</item>
+    </plurals>
+    <plurals name="lib_count_missing">
+        <item quantity="zero">No books missing from the device</item>
+        <item quantity="one">1 book is no longer on the device</item>
+        <item quantity="other">%1$d books are no longer on the device</item>
+    </plurals>
+    <string name="lib_message_separator">", "</string>
     <string name="lib_import_nothing">Nothing was added</string>
 
     <!-- Continue reading: the book the reader was last in, within the folder chip that is selected -->
@@ -35,7 +54,11 @@
     <string name="lib_menu_details">Details</string>
     <string name="lib_menu_select">Select</string>
     <string name="lib_select_all">Select all</string>
-    <string name="lib_selected_count">%1$d selected</string>
+    <plurals name="lib_selected_count">
+        <item quantity="zero">Nothing selected</item>
+        <item quantity="one">1 selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
     <string name="lib_menu_add_favorite">Add to favourites</string>
     <string name="lib_menu_remove_favorite">Remove from favourites</string>
     <string name="lib_menu_delete">Remove from library</string>
@@ -44,8 +67,16 @@
     <string name="lib_delete_title">Delete this book?</string>
     <string name="lib_delete_message">“%1$s” will be removed from your library along with its reading position and bookmarks. The original file is not touched.</string>
     <string name="lib_delete_selected_title">Delete the selected books?</string>
-    <string name="lib_delete_selected_message">The %1$d selected books will be removed from your library, with their reading positions and bookmarks. The original files are not touched.</string>
-    <string name="lib_books_favorited">The selected books were added to your favourites</string>
+    <plurals name="lib_delete_selected_message">
+        <item quantity="zero">No books are selected for deletion</item>
+        <item quantity="one">The 1 selected book will be removed from your library, with its reading position and bookmarks. The original file is not touched.</item>
+        <item quantity="other">The %1$d selected books will be removed from your library, with their reading positions and bookmarks. The original files are not touched.</item>
+    </plurals>
+    <plurals name="lib_books_favorited">
+        <item quantity="zero">No books were added to favourites</item>
+        <item quantity="one">1 book was added to favourites</item>
+        <item quantity="other">%1$d books were added to favourites</item>
+    </plurals>
     <string name="lib_delete_confirm">Delete</string>
     <string name="lib_book_deleted">Book deleted</string>
 
@@ -73,7 +104,11 @@
     <string name="lib_folder_all">All books</string>
     <string name="lib_folders_title">Your folders</string>
     <string name="lib_folders_manage">Folders</string>
-    <string name="lib_folder_book_count">%1$d book(s)</string>
+    <plurals name="lib_folder_book_count">
+        <item quantity="zero">No books</item>
+        <item quantity="one">1 book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
     <string name="lib_folder_cd">Folder options</string>
     <string name="lib_folder_menu_rescan">Rescan</string>
     <string name="lib_folder_menu_rename">Rename</string>
@@ -86,18 +121,28 @@
     <string name="lib_folder_rename_title">Rename folder</string>
     <string name="lib_folder_rename_label">Folder name</string>
     <string name="lib_folder_delete_title">Delete this folder?</string>
-    <string name="lib_folder_delete_message">“%1$s” will be removed from your library, and its %2$d book(s) will stay in your library without a folder. Reading positions and bookmarks are kept.</string>
+    <plurals name="lib_folder_delete_message">
+        <item quantity="zero">“%1$s” will be removed from your library. Reading positions and bookmarks are kept.</item>
+        <item quantity="one">“%1$s” will be removed from your library, and its 1 book will stay in your library without a folder. Reading positions and bookmarks are kept.</item>
+        <item quantity="other">“%1$s” will be removed from your library, and its %2$d books will stay in your library without a folder. Reading positions and bookmarks are kept.</item>
+    </plurals>
     <string name="lib_folder_delete_contents">Delete this folder\'s books too</string>
     <string name="lib_folder_deleted">Folder removed</string>
     <string name="lib_folder_renamed">Folder renamed</string>
     <string name="lib_folder_importing">Importing from “%1$s”…</string>
-    <string name="lib_folder_imported">Added %1$d from “%2$s”</string>
-    <string name="lib_folder_imported_with_skipped">Added %1$d from “%2$s”, %3$d already in the library, %4$d unsupported</string>
+    <plurals name="lib_folder_imported">
+        <item quantity="zero">Nothing was added from “%2$s”</item>
+        <item quantity="one">Added 1 book from “%2$s”</item>
+        <item quantity="other">Added %1$d books from “%2$s”</item>
+    </plurals>
     <string name="lib_folder_imported_all_present">Every file in “%1$s” is already in your library</string>
     <string name="lib_folder_imported_nothing">No supported files were found in that folder</string>
-    <string name="lib_folder_rescanned_missing">Added %1$d, and %2$d are no longer on the device</string>
     <string name="lib_folder_rescan_all_present">Nothing new in “%1$s”</string>
-    <string name="lib_folder_scan_truncated">That folder is very large; the scan stopped after %1$d files</string>
+    <plurals name="lib_folder_scan_truncated">
+        <item quantity="zero">That folder is very large; the scan stopped before any file</item>
+        <item quantity="one">That folder is very large; the scan stopped after 1 file</item>
+        <item quantity="other">That folder is very large; the scan stopped after %1$d files</item>
+    </plurals>
     <string name="lib_folder_permission_lost">That folder can no longer be read. Add it again to grant access.</string>
     <string name="lib_book_moved">Book moved to “%1$s”</string>
     <string name="lib_book_unfiled">Book removed from its folder</string>

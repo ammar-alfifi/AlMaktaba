@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -98,7 +99,7 @@ fun FolderManagerSheet(
                     supportingContent = {
                         Text(
                             text = if (isAvailable) {
-                                stringResource(R.string.lib_folder_book_count, summary.bookCount)
+                                pluralStringResource(R.plurals.lib_folder_book_count, summary.bookCount, summary.bookCount)
                             } else {
                                 stringResource(R.string.lib_folder_unavailable_message)
                             },
@@ -256,7 +257,7 @@ fun FolderDeleteDialog(
         title = { Text(stringResource(R.string.lib_folder_delete_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
-                Text(stringResource(R.string.lib_folder_delete_message, folder.name, bookCount))
+                Text(pluralStringResource(R.plurals.lib_folder_delete_message, bookCount, folder.name, bookCount))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
@@ -335,7 +336,7 @@ fun FolderMoveSheet(
                     subtitle = if (summary.folder.id in unavailableFolderIds) {
                         stringResource(R.string.lib_folder_unavailable)
                     } else {
-                        stringResource(R.string.lib_folder_book_count, summary.bookCount)
+                        pluralStringResource(R.plurals.lib_folder_book_count, summary.bookCount, summary.bookCount)
                     },
                     onClick = { onIntent(LibraryIntent.MoveBookToFolder(book.id, summary.folder.id)) },
                 )

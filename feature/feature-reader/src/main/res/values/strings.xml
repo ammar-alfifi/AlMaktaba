@@ -11,8 +11,8 @@
     <string name="reader_bookmark_added">أُضيفت إشارة مرجعية</string>
     <string name="reader_bookmark_removed">أُزيلت الإشارة المرجعية</string>
     <string name="reader_bookmark_deleted">حُذفت الإشارة المرجعية</string>
-    <string name="reader_bookmark_saved">تم حفظ الإشارة المرجعية</string>
-    <string name="reader_bookmark_edit">تحرير</string>
+    <string name="reader_bookmark_saved">حُفظت الإشارة المرجعية</string>
+    <string name="reader_bookmark_edit">تعديل</string>
     <string name="reader_bookmark_edit_title">تعديل الإشارة المرجعية</string>
     <string name="reader_bookmark_note_label">ملاحظة</string>
     <string name="reader_bookmark_colour_label">لون التظليل</string>
@@ -22,7 +22,7 @@
     <string name="reader_bookmark_colour_pink">وردي</string>
     <string name="reader_read_aloud">القراءة الصوتية</string>
     <string name="reader_stop_reading">إيقاف القراءة</string>
-    <string name="reader_read_aloud_unavailable">لا يوجد نص لقراءته في هذا الملف.</string>
+    <string name="reader_read_aloud_unavailable">لا نصّ يُقرأ في هذا الملف.</string>
     <string name="reader_share_quote">مشاركة اقتباس</string>
 
     <!-- Tap-zone accessibility: the reading surface as a screen reader sees it. -->
@@ -31,12 +31,12 @@
     <string name="cd_toggle_controls">إظهار أو إخفاء عناصر التحكم</string>
 
     <!-- Table of contents -->
-    <string name="reader_no_toc_title">لا يوجد جدول محتويات</string>
-    <string name="reader_no_toc_message">هذا الملف لا يتضمن فهرساً. يمكنك التنقل باستخدام شريط التقدم أو الإشارات المرجعية.</string>
+    <string name="reader_no_toc_title">لا جدول محتويات</string>
+    <string name="reader_no_toc_message">هذا الملف لا يتضمن جدول محتويات. تنقّل بشريط التقدم أو الإشارات المرجعية.</string>
 
     <!-- Bookmarks -->
     <string name="reader_no_bookmarks_title">لا إشارات مرجعية</string>
-    <string name="reader_no_bookmarks_message">اضغط على أيقونة الإشارة في الشريط العلوي لحفظ موضعك الحالي.</string>
+    <string name="reader_no_bookmarks_message">اضغط أيقونة الإشارة في الشريط العلوي لحفظ موضعك.</string>
 
     <!-- Settings -->
     <string name="reader_settings_theme">المظهر</string>
@@ -45,14 +45,14 @@
     <string name="reader_layout_paged">صفحات</string>
     <string name="reader_settings_tap_to_turn">النقر على الجانبين لقلب الصفحات</string>
     <string name="reader_settings_direction">الاتجاه</string>
-    <string name="reader_settings_direction_summary">من أي جهة تبدأ الصفحة الأولى، وأي جهة ينقلك النقر إليها.</string>
-    <string name="reader_settings_reverse_tap">اعكس اتجاه النقر على الجانبين</string>
+    <string name="reader_settings_direction_summary">يحدّد جهة الصفحة الأولى وجهة الانتقال عند النقر على الجانبين.</string>
+    <string name="reader_settings_reverse_tap">عكس اتجاه النقر على الجانبين</string>
     <string name="reader_direction_file">حسب الملف</string>
     <string name="reader_direction_first_left">الأولى من اليسار</string>
     <string name="reader_direction_first_right">الأولى من اليمين</string>
     <string name="reader_settings_reset">إعادة تعيين إعدادات القراءة</string>
-    <string name="reader_settings_reset_message">ستُستعاد قيم الخط وحجمه وتباعد الأسطر والهوامش وتباعد الفقرات وإزاحة السطر الأول ومحاذاة النص وطريقة العرض وملاءمة الصفحة واتجاه القراءة إلى وضعها الافتراضي. لن يتغيّر مظهر التطبيق ولا لغته ولا ترتيب مكتبتك.</string>
-    <string name="reader_settings_reset_done">تمت إعادة تعيين إعدادات القراءة</string>
+    <string name="reader_settings_reset_message">ستُستعاد قيم الخط وحجمه وتباعد الأسطر والهوامش وتباعد الفقرات وإزاحة السطر الأول ومحاذاة النص وطريقة العرض وملاءمة الصفحة واتجاه القراءة إلى قيمها التلقائية. لن يتغيّر مظهر التطبيق ولا لغته ولا ترتيب مكتبتك.</string>
+    <string name="reader_settings_reset_done">أُعيد تعيين إعدادات القراءة</string>
     <!-- One string for both counters: the sentence is the same and only the total it counts to
          differs, so naming it after one of them would be the thing that is wrong. -->
     <string name="reader_page_of">صفحة %1$d من %2$d</string>
@@ -60,14 +60,14 @@
     <string name="reader_theme_light">فاتح</string>
     <string name="reader_theme_dark">داكن</string>
     <string name="reader_settings_paper">ورق الصفحة</string>
-    <string name="reader_paper_default">الافتراضي</string>
-    <string name="reader_paper_sepia">ورقي</string>
+    <string name="reader_paper_default">التلقائي</string>
+    <string name="reader_paper_sepia">كريمي</string>
     <string name="reader_paper_black">أسود</string>
     <string name="reader_settings_font">الخط</string>
     <string name="reader_settings_font_summary">يُطبَّق على الكتب النصية مثل EPUB و TXT.</string>
     <string name="reader_settings_page_turn">انتقال قلب الصفحة</string>
-    <string name="reader_settings_page_turn_summary">يُطبَّق عندما تكون الصفحات معروضة واحدة تلو الأخرى — أي في وضع «صفحات»، لأي ملف.</string>
-    <string name="reader_page_turn_curl">تقليب الورقة</string>
+    <string name="reader_settings_page_turn_summary">يُطبَّق عندما تكون الصفحات معروضة واحدة تلو الأخرى، أي في وضع «صفحات»، لأي ملف.</string>
+    <string name="reader_page_turn_curl">تقليب</string>
     <string name="reader_page_turn_slide">انزلاق</string>
     <string name="reader_page_turn_fade">تلاشٍ</string>
     <string name="reader_settings_progress_scope">عدّ الصفحات</string>
@@ -75,10 +75,10 @@
     <string name="reader_progress_scope_book">الكتاب كله</string>
     <string name="reader_progress_scope_chapter">الفصل الحالي</string>
     <string name="reader_settings_bubble_zoom">التكبير إلى فقاعة الحوار</string>
-    <string name="reader_settings_bubble_zoom_summary">النقر المزدوج على فقاعة كلام أو إطار يكبّر إليه في القصص المصورة.</string>
-    <string name="reader_font_system">الافتراضي</string>
+    <string name="reader_settings_bubble_zoom_summary">تكبير فقاعة الكلام أو الإطار بالنقر المزدوج في القصص المصوّرة.</string>
+    <string name="reader_font_system">النظام</string>
     <string name="reader_font_serif">مذيّل</string>
-    <string name="reader_font_sans">بسيط</string>
+    <string name="reader_font_sans">غير مذيّل</string>
     <string name="reader_font_mono">ثابت العرض</string>
     <string name="reader_settings_font_size">حجم الخط</string>
     <string name="reader_settings_line_height">تباعد الأسطر</string>
@@ -86,7 +86,7 @@
     <string name="reader_settings_paragraph_spacing">تباعد الفقرات</string>
     <string name="reader_settings_first_line_indent">إزاحة السطر الأول</string>
     <string name="reader_settings_text_align">محاذاة النص</string>
-    <string name="reader_text_align_start">من الحافة</string>
+    <string name="reader_text_align_start">من البداية</string>
     <string name="reader_text_align_center">من الوسط</string>
     <string name="reader_text_align_justify">ضبط الحواف</string>
     <string name="reader_settings_page_fit">ملاءمة الصفحة</string>
@@ -101,10 +101,10 @@
     <string name="reader_search_action">بحث</string>
     <string name="reader_search_title">البحث داخل الكتاب</string>
     <string name="reader_search_hint">ابحث في نص الكتاب…</string>
-    <string name="reader_search_hint_body">اكتب كلمة ثم اضغط زر البحث للعثور عليها في هذا الكتاب.</string>
+    <string name="reader_search_hint_body">اكتب كلمة وابحث عنها في هذا الكتاب.</string>
     <string name="reader_searching">جارٍ البحث…</string>
     <string name="reader_no_results">لا نتائج</string>
-    <string name="reader_search_unavailable">لا يمكن البحث في هذا الملف لأنه لا يحتوي على طبقة نصية.</string>
+    <string name="reader_search_unavailable">البحث غير متاح في هذا الملف: لا طبقة نصية فيه.</string>
 
     <!-- Password -->
     <string name="reader_password_title">ملف محمي</string>
@@ -112,13 +112,13 @@
     <string name="reader_password_wrong">كلمة المرور غير صحيحة. حاول مرة أخرى.</string>
     <string name="reader_password_label">كلمة المرور</string>
     <string name="reader_password_show">إظهار كلمة المرور</string>
-    <string name="reader_password_open">فتح</string>
+    <string name="reader_password_open">فتح الملف</string>
     <string name="reader_link_unavailable">تعذّر فتح الرابط.</string>
     <string name="reader_return_from_link">الرجوع إلى موضع القراءة</string>
 
     <!-- The page between two books of the same device folder -->
-    <string name="reader_seam_finished">تم الانتهاء من:</string>
+    <string name="reader_seam_finished">أنهيت:</string>
     <string name="reader_seam_next">التالي:</string>
-    <string name="reader_bookmark_flashcard_created">تم إنشاء بطاقة مراجعة من الإشارة.</string>
+    <string name="reader_bookmark_flashcard_created">أُنشئت بطاقة مراجعة من الإشارة.</string>
     <string name="reader_bookmark_to_flashcard">حوّل إلى بطاقة</string>
 </resources>

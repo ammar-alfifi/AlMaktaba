@@ -30,19 +30,19 @@
     <string name="settings_about_version_title">الإصدار</string>    <string name="settings_about_version_unknown">غير معروف</string>
     <string name="settings_about_formats_title">الصيغ المدعومة</string>
     <string name="settings_about_storage_title">التخزين</string>
-    <string name="settings_about_storage_body">يفتح التطبيق كتبك مباشرةً عبر إطار عمل الوصول إلى التخزين (SAF) في أندرويد، فلا تُنسخ ملفاتك إلى داخله ولا يُطلب أي إذن على ملفاتك.</string>
+    <string name="settings_about_storage_body">يفتح التطبيق كتبك مباشرة عبر الوصول إلى التخزين (SAF) في أندرويد، فلا ينسخ ملفاتك ولا يطلب إذنًا عليها.</string>
 
     <!-- Reset. Interface settings only: the reading ones have their own reset in the reader. -->
     <string name="settings_reset">إعادة تعيين إعدادات الواجهة</string>
-    <string name="settings_reset_summary">تُستعاد السمة والألوان واللغة إلى قيمها الافتراضية. إعدادات القراءة لها زر إعادة خاص في قارئ الكتب.</string>
+    <string name="settings_reset_summary">تُستعاد السمة والألوان واللغة إلى قيمها التلقائية. لإعدادات القراءة زر إعادة تعيين خاص في القارئ.</string>
     <string name="settings_reset_dialog_title">إعادة تعيين إعدادات الواجهة؟</string>
     <string name="settings_reset_dialog_message">ستفقد تفضيلاتك الحالية: السمة والألوان واللغة. لن تتغيّر إعدادات القراءة ولا مكتبتك.</string>
     <string name="settings_reset_confirm">إعادة التعيين</string>
-    <string name="settings_reset_done">تمت إعادة تعيين إعدادات الواجهة.</string>
+    <string name="settings_reset_done">أُعيد تعيين إعدادات الواجهة.</string>
 
     <!-- Appearance setup. Shown on a first launch and reopened from Appearance. -->
     <string name="settings_color_title">إعدادات المظهر</string>
-    <string name="settings_color_message">اختر لون التطبيق وسمته. يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
+    <string name="settings_color_message">اختر لون التطبيق وسمته. يمكنك تغييرهما لاحقًا من الإعدادات.</string>
     <string name="settings_color_theme">السمة</string>
     <string name="settings_color_colour">اللون</string>
     <string name="settings_color_done">تم</string>
@@ -50,11 +50,11 @@
     <string name="settings_color_theme_light">فاتح</string>
     <string name="settings_color_theme_dark">داكن</string>
     <string name="settings_color_wallpaper">خلفية الجهاز</string>
-    <string name="settings_color_teal">أخضر مزرق</string>
+    <string name="settings_color_teal">بترولي</string>
     <string name="settings_color_purple">بنفسجي</string>
     <string name="settings_color_blue">أزرق</string>
     <string name="settings_color_green">أخضر</string>
-    <string name="settings_color_amber">عنبري</string>
+    <string name="settings_color_amber">كهرماني</string>
     <string name="settings_color_rose">وردي</string>
     <string name="settings_color_preview_title">معاينة</string>
     <string name="settings_color_preview_body">هكذا تبدو الواجهة بالألوان التي اخترتها.</string>
@@ -67,7 +67,8 @@
     <string name="settings_backup_export_summary">ملف واحد (ZIP) يضم الكتب ومواضع القراءة والإشارات والإحصاءات والإعدادات.</string>
     <string name="settings_backup_import">استيراد نسخة احتياطية</string>
     <string name="settings_backup_import_summary">تُدمج النسخة في مكتبتك الحالية وتُربط بالملفات نفسها على هذا الجهاز.</string>
-    <string name="settings_backup_export_done">تم تصدير النسخة الاحتياطية بنجاح.</string>
-    <string name="settings_backup_import_done">تم استيراد النسخة الاحتياطية بنجاح.</string>
-    <string name="settings_backup_failed">تعذّرت العملية. تأكد أن الملف نسخة احتياطية صالحة من المكتبة.</string>
+    <string name="settings_backup_export_done">صُدّرت النسخة الاحتياطية.</string>
+    <string name="settings_backup_import_done">استُوردت النسخة الاحتياطية.</string>
+    <string name="settings_backup_export_failed">تعذّر تصدير النسخة الاحتياطية. تحقق من مساحة التخزين ثم حاول مرة أخرى.</string>
+    <string name="settings_backup_import_failed">تعذّر استيراد النسخة الاحتياطية. تحقق من أن الملف نسخة صالحة من هذه المكتبة.</string>
 </resources>
