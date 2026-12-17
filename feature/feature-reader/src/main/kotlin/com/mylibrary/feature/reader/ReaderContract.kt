@@ -502,6 +502,9 @@ sealed interface ReaderMessage {
     /** Read aloud was asked for a document or page that has no text to speak. */
     data object ReadAloudUnavailable : ReaderMessage
 
+    /** Read aloud could not start: the device has no working speech engine or voice. */
+    data object ReadAloudEngineUnavailable : ReaderMessage
+
     /** Confirmation that the reading settings are back to their defaults. */
     data object SettingsReset : ReaderMessage
 

@@ -22,6 +22,7 @@
     <string name="reader_read_aloud">Read aloud</string>
     <string name="reader_stop_reading">Stop reading</string>
     <string name="reader_read_aloud_unavailable">There is no text to read in this file.</string>
+    <string name="reader_read_aloud_engine_unavailable">Read aloud is not available on this device. Install a speech engine in system settings.</string>
     <string name="reader_share_quote">Share a quote</string>
 
     <!-- Tap-zone accessibility: the reading surface as a screen reader sees it. -->

@@ -70,7 +70,9 @@ fun ReaderRoute(
     val context = LocalContext.current
 
     var pendingMessage by remember { mutableStateOf<ReaderMessage?>(null) }
-    val speaker = rememberReaderSpeaker()
+    val speaker = rememberReaderSpeaker(
+        onUnavailable = { pendingMessage = ReaderMessage.ReadAloudEngineUnavailable },
+    )
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
             ReaderEffect.NavigateBack -> onBack()
@@ -433,6 +435,7 @@ private fun readerMessageText(message: ReaderMessage): String = stringResource(
         ReaderMessage.NoSearchResults -> R.string.reader_no_results
         ReaderMessage.SearchUnavailable -> R.string.reader_search_unavailable
         ReaderMessage.ReadAloudUnavailable -> R.string.reader_read_aloud_unavailable
+        ReaderMessage.ReadAloudEngineUnavailable -> R.string.reader_read_aloud_engine_unavailable
         ReaderMessage.SettingsReset -> R.string.reader_settings_reset_done
         ReaderMessage.LinkUnavailable -> R.string.reader_link_unavailable
     },

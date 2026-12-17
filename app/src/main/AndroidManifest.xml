@@ -15,6 +15,17 @@
       uses asks the user to trust a claim it cannot keep.
     -->
 
+    <!--
+      Android 11+ package visibility: without this <queries> entry the app cannot see or bind to
+      the system text-to-speech engine, so TextToSpeech initialises with ERROR and read aloud is
+      silently dead. It grants no permission and opens no network path.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".MyLibraryApplication"
         android:allowBackup="true"

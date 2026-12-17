@@ -23,6 +23,7 @@
     <string name="reader_read_aloud">القراءة الصوتية</string>
     <string name="reader_stop_reading">إيقاف القراءة</string>
     <string name="reader_read_aloud_unavailable">لا نصّ يُقرأ في هذا الملف.</string>
+    <string name="reader_read_aloud_engine_unavailable">القراءة الصوتية غير متاحة على هذا الجهاز. ثبّت محرك صوت من إعدادات النظام.</string>
     <string name="reader_share_quote">مشاركة اقتباس</string>
 
     <!-- Tap-zone accessibility: the reading surface as a screen reader sees it. -->
